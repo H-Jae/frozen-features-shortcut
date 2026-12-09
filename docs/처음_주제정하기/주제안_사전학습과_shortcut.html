@@ -1,0 +1,864 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>주제안: 사전학습은 shortcut을 줄이는가, 옮기는가?</title><style>
+:root { --bg:#f7f6f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e2e0d9; --accent:#2f6fde; --th:#f0eee8; --code:#f3f1ec; --quote:#eef4ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16171a; --card:#1f2024; --ink:#ececee; --muted:#a0a0a8; --line:#34353b; --accent:#7aa7ff; --th:#2a2b31; --code:#2a2b31; --quote:#1f2a3d; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif; font-size:16px; line-height:1.7; }
+main { max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+h1 { font-size:28px; line-height:1.3; margin:0 0 18px; letter-spacing:-.3px; }
+h2 { font-size:22px; margin:40px 0 12px; padding-top:14px; border-top:2px solid var(--line); }
+h3 { font-size:18px; margin:26px 0 8px; }
+h4 { font-size:16px; margin:18px 0 6px; }
+p, li { word-break:keep-all; overflow-wrap:anywhere; }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+table { border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:14.5px; background:var(--card); display:block; overflow-x:auto; }
+th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; word-break:keep-all; overflow-wrap:break-word; }
+th { background:var(--th); font-weight:700; white-space:nowrap; }
+blockquote { margin:12px 0; padding:10px 14px; background:var(--quote); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; }
+blockquote p { margin:4px 0; }
+code { background:var(--code); padding:1px 5px; border-radius:4px; font-size:.92em; font-family:Consolas,"D2Coding","Malgun Gothic",monospace; }
+pre { background:var(--code); padding:12px 14px; border-radius:8px; overflow-x:auto; }
+pre code { background:none; padding:0; }
+details { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 14px; margin:12px 0; }
+summary { cursor:pointer; font-weight:700; color:var(--accent); }
+hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+input[type=checkbox] { transform:scale(1.15); margin-right:6px; }
+.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; margin:0 0 20px; font-size:14.5px; }
+.toc a { display:inline-block; margin:2px 10px 2px 0; }
+@media print { body { background:#fff; } details { border:none; } details > *:not(summary) { display:block; } }
+
+.slides { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:10px 0 14px; }
+.slides figure { margin:0; border:1px solid #d9d6cd; border-radius:6px; overflow:hidden; background:#fff; break-inside:avoid; }
+.slides figure.crop { border-color:#9fb6d9; }
+.slides img { width:100%; display:block; }
+.slides figcaption { font-size:12px; color:#5f5f64; padding:3px 8px; border-top:1px solid #eee; }
+
+.pair { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:16px; align-items:start; margin:12px 0 18px; }
+.pair .slides { margin:0; }
+.pair-text { font-size:15px; line-height:1.6; }
+.pair-text > *:first-child { margin-top:0; }
+@media (max-width:760px) { .pair { grid-template-columns:1fr; } }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #800 } /* Name.Constant */
+.codehilite .nd { color: #A2F } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #00F } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #00F } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666 } /* Literal.Number.Integer.Long */
+.codehilite { background:none; }
+.codehilite .hll { background:#ffe7a3; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.codehilite .linenos { color:#9b988f; padding-right:12px; user-select:none; }
+.codehilite pre:has(.linenos) { line-height:1.5; }
+
+.codehilite .tmark { font-family:"Malgun Gothic","맑은 고딕",sans-serif; font-style:normal; font-weight:700; color:#2f6fde; font-size:1.08em; }
+@media (prefers-color-scheme: dark) {pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .codehilite .hll { background-color: #6e7681 }
+:root:not([data-theme="light"]) .codehilite { background: #0d1117; color: #E6EDF3 }
+:root:not([data-theme="light"]) .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root:not([data-theme="light"]) .codehilite .err { color: #F85149 } /* Error */
+:root:not([data-theme="light"]) .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root:not([data-theme="light"]) .codehilite .g { color: #E6EDF3 } /* Generic */
+:root:not([data-theme="light"]) .codehilite .k { color: #FF7B72 } /* Keyword */
+:root:not([data-theme="light"]) .codehilite .l { color: #A5D6FF } /* Literal */
+:root:not([data-theme="light"]) .codehilite .n { color: #E6EDF3 } /* Name */
+:root:not([data-theme="light"]) .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root:not([data-theme="light"]) .codehilite .x { color: #E6EDF3 } /* Other */
+:root:not([data-theme="light"]) .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root:not([data-theme="light"]) .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root:not([data-theme="light"]) .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root:not([data-theme="light"]) .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root:not([data-theme="light"]) .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root:not([data-theme="light"]) .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root:not([data-theme="light"]) .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root:not([data-theme="light"]) .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root:not([data-theme="light"]) .codehilite .go { color: #8B949E } /* Generic.Output */
+:root:not([data-theme="light"]) .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root:not([data-theme="light"]) .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root:not([data-theme="light"]) .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root:not([data-theme="light"]) .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root:not([data-theme="light"]) .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root:not([data-theme="light"]) .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root:not([data-theme="light"]) .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root:not([data-theme="light"]) .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root:not([data-theme="light"]) .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root:not([data-theme="light"]) .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root:not([data-theme="light"]) .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root:not([data-theme="light"]) .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root:not([data-theme="light"]) .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root:not([data-theme="light"]) .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root:not([data-theme="light"]) .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root:not([data-theme="light"]) .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root:not([data-theme="light"]) .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root:not([data-theme="light"]) .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root:not([data-theme="light"]) .codehilite .py { color: #79C0FF } /* Name.Property */
+:root:not([data-theme="light"]) .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root:not([data-theme="light"]) .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root:not([data-theme="light"]) .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root:not([data-theme="light"]) .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root:not([data-theme="light"]) .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root:not([data-theme="light"]) .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root:not([data-theme="light"]) .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root:not([data-theme="light"]) .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */:root:not([data-theme="light"]) .codehilite { background:none; } :root:not([data-theme="light"]) .codehilite .hll { background:#5a4a1a; } }</style></head><body><main><h1 id="주제안-사전학습은-shortcut을-줄이는가-옮기는가">주제안: 사전학습은 shortcut을 줄이는가, 옮기는가?</h1><nav class="toc"><a href="#1-한-장-요약">1. 한 장 요약</a><a href="#2-수업에서-배운-것이-어디에-쓰이나">2. 수업에서 배운 것이 어디에 쓰이나</a><a href="#3-내가-추가로-배워야-할-것">3. 내가 추가로 배워야 할 것</a><a href="#4-실험-설계">4. 실험 설계</a><a href="#5-팀-역할과-일정">5. 팀 역할과 일정</a><a href="#6-논문과-트렌드-무엇을-어디까지-읽나">6. 논문과 트렌드: 무엇을 어디까지 읽나</a><a href="#7-위험과-대책">7. 위험과 대책</a><a href="#8-정밀하게-봐야-할-지점">8. "정밀하게" 봐야 할 지점</a><a href="#9-제안서-2쪽-항목별-초안">9. 제안서(2쪽) 항목별 초안</a><a href="#부록-출처">부록: 출처</a></nav>
+<p>작성 2026-10-13 · 팀 채팅(황혁수 "scratch/full training model, finetuned model의 shortcut 의존성 차이 분석")을 수업 요구(RQ 하나 + 실험 검증 + stress test)에 맞게 다듬은 안 · 제안서 마감 10/23(금)</p>
+<blockquote>
+<p>이 문서는 <strong>읽는 순서대로</strong> 쌓았다. 1절만 읽으면 팀에 설명할 수 있고, 2~3절은 내가 왜 이걸 할 수 있는지(수업 연결), 4~5절은 무엇을 어떻게 돌릴지, 6~8절은 논문·위험·일정이다.<br />
+새 용어는 처음 나올 때 원어(우리말) + 한 줄 뜻으로 풀었다.</p>
+<p><strong>2026-10-21 정정 (원문 논문을 열어 검증한 결과).</strong> 아래 여섯 가지가 처음 판과 다르다. 본문 해당 줄도 고쳤다.<br />
+1. <strong>새로움 주장 철회.</strong> "설명 지표로 본 연구는 아직 없다"는 틀렸다. Wang 외(AAAI 2025)가 비전-언어 모델에서 fine-tuning 방식별 마스크 기반 attribution을 비교했다. ModelDiff(Shah 외, ICML 2023)는 Waterbirds·ResNet-50에서 사전학습이 가짜 단서를 바꿔 넣는다("옮긴다")는 것을 이미 보였다.<br />
+2. <strong>H1은 재현 실험이다.</strong> DFR 논문(Kirichenko 외, ICLR 2023) 부록 표 6에 scratch ResNet-50의 Waterbirds 결과가 있다. 최악 그룹 정확도는 6.9%로 거의 학습되지 않는다. Tsoy &amp; Konstantinov(2025)도 scratch가 shortcut을 키운다고 보고했다. 이 연구는 ResNet-18 같은 작은 모델로 했고 attribution은 쓰지 않았다.<br />
+3. <strong>"Shortcuts in the Tail"은 ICML 2026 워크숍 논문이고 언어 모델(Qwen·Gemma)로만 실험했다.</strong> 본문 표의 최대 감소는 68%(약 3.1배)다. 이미지 CNN의 근거로는 쓸 수 없고 유사 사례로만 인용한다.<br />
+4. <strong>Sanity Check(Adebayo 2018)에서 통과한 것은 Gradient와 Grad-CAM뿐이다.</strong> Integrated Gradients는 통과하지 못했다.<br />
+5. <strong>CelebA에서는 BAR를 쓰지 않는다.</strong> 가짜 단서인 성별은 배경 영역이 아니다. CelebA는 성능 지표에만 쓴다.<br />
+6. <strong>SubpopBench에 "사전학습 종류가 알고리즘보다 중요하다"는 주장은 없다.</strong> SpLiCE가 지운 개념은 숲 관련(bamboo·forest·hiking·rainforest)이다.</p>
+</blockquote>
+<hr />
+<h2 id="1-한-장-요약">1. 한 장 요약</h2>
+<p><strong>질문:</strong> 같은 데이터에서, 처음부터 학습한 모델과 사전학습된 모델을 미세조정한 모델은 shortcut에 얼마나 다르게 의존하고, 설명(attribution)은 그 차이를 보여 주는가?</p>
+<p><strong>핵심 한 문장:</strong> <strong>사전학습(pretraining)은 평균 정확도를 올리지만, shortcut 의존을 "없애는" 것이 아니라 "옮기거나 숨길" 수 있다. 성능 지표와 설명 지표를 같이 재면 그 차이가 보인다.</strong></p>
+<p>용어 3개만 먼저:</p>
+<ul>
+<li><strong>shortcut(지름길) / spurious correlation(가짜 상관)</strong> = 정답과 우연히 같이 나오지만 원인은 아닌 단서. 물새 사진의 "물 배경", 금발 사진의 "여성". 학습 데이터에서는 잘 맞지만 단서가 바뀌면 틀린다.</li>
+<li><strong>worst-group accuracy(최악 그룹 정확도, WGA)</strong> = (정답, 단서) 조합별로 정확도를 재고 그중 가장 낮은 값. "땅 위의 물새"처럼 단서가 배신하는 그룹에서 얼마나 맞히나. shortcut 의존도의 표준 성능 지표.</li>
+<li><strong>attribution(기여도 지도)</strong> = 수업 4~6장에서 배운 것. 입력의 어느 픽셀이 점수를 만들었는지 색으로 칠한 지도(Grad-CAM, Integrated Gradients, LIME 등).</li>
+</ul>
+<p><strong>실험 한 줄:</strong> 학습 방식 3가지 × 데이터셋 2개 × (성능 지표 + 설명 지표) 격자를 채우고, spurious correlation 비율을 올리거나 배경을 바꿔 stress test한다.</p>
+<table>
+<thead>
+<tr>
+<th>학습 방식</th>
+<th>뜻</th>
+<th>바뀌는 가중치</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. scratch</td>
+<td>무작위 초기값에서 우리 데이터만으로 학습</td>
+<td>전부</td>
+</tr>
+<tr>
+<td>B. full fine-tuning</td>
+<td>ImageNet(120만 장) 사전학습 가중치에서 시작해 전부 다시 학습</td>
+<td>전부</td>
+</tr>
+<tr>
+<td>C. linear probe</td>
+<td>사전학습 가중치를 얼려 두고 마지막 분류층만 학습</td>
+<td>마지막 층만</td>
+</tr>
+</tbody>
+</table>
+<p><strong>왜 좋은 주제인가 (교수님 기준 대조):</strong></p>
+<ul>
+<li>RQ 하나로 좁혀진다. "비교 연구"가 아니라 "사전학습이 shortcut 의존을 바꾸는가"라는 가설 검증이다.</li>
+<li>교수님 예시 RQ 세 개(spurious 정도 증가 시 성능·설명 변화 / XAI가 shortcut을 발견하는가 / shortcut 완화 시 ID·OOD 성능·설명 변화)를 한 격자 안에서 건드린다.</li>
+<li>2025~2026년 흐름("fine-tuning이 shortcut을 심는다", "shortcut이 어느 층에 있나")과 직접 이어진다(6절).</li>
+<li>가설이 틀려도 결과다. "사전학습이 shortcut을 줄였다"도, "성능만 올리고 설명은 여전히 배경을 본다"도 보고서가 된다.</li>
+</ul>
+<hr />
+<h2 id="2-수업에서-배운-것이-어디에-쓰이나">2. 수업에서 배운 것이 어디에 쓰이나</h2>
+<p><strong>질문:</strong> 10주까지 들은 내용 중 무엇이 이 프로젝트의 도구인가?
+<strong>답: 설명 지표 쪽은 거의 다 수업에서 나왔다. 모자란 쪽은 "모델을 학습시키는 법"이다(3절).</strong></p>
+<table>
+<thead>
+<tr>
+<th>수업</th>
+<th>배운 것</th>
+<th>프로젝트에서 하는 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L01~L02 (XAI_01·02)</td>
+<td>편향 사례, spurious correlation, "What"은 풀었지만 "Why"는 안 풀림</td>
+<td>Introduction과 동기. L02의 "도로·모니터·사람" 예가 Waterbirds의 "물·땅"과 같은 구조</td>
+</tr>
+<tr>
+<td>L03~L04 (XAI_03)</td>
+<td>CNN 계층 표현, ResNet</td>
+<td>백본 모델이 ResNet-50. "얕은 층 = 질감·배경, 깊은 층 = 물체"라는 그림이 6절의 localization 논문을 읽는 열쇠</td>
+</tr>
+<tr>
+<td>L04~L05, L07 (XAI_04)</td>
+<td>Vanilla Gradient, SmoothGrad, Integrated Gradients(IG), 베이스라인, Sanity Check(Adebayo 2018)</td>
+<td>설명 방법 2종 중 하나가 IG. Sanity Check는 "설명이 모델을 반영하나" 검사라서 설명 지표의 신뢰성 논의에 쓴다</td>
+</tr>
+<tr>
+<td>L06 (XAI_05)</td>
+<td>CAM, Grad-CAM</td>
+<td>설명 방법 2종 중 하나. 7×7 해상도라는 한계를 7절 위험에 적는다</td>
+</tr>
+<tr>
+<td>L08~L09 (XAI_06)</td>
+<td>Occlusion, LIME, SHAP, RISE, Meaningful Perturbation</td>
+<td>선택 과제: 세 번째 설명 방법(RISE)으로 "방법 간 불일치" 확인</td>
+</tr>
+<tr>
+<td>L09~L10 (XAI_07)</td>
+<td>localization 평가(pointing game), deletion/insertion AUC, ROAR/ROAD(OOD 함정), <strong>ground-truth 데이터셋(Attr%)</strong>, Sanity Check, Utility-K</td>
+<td><strong>핵심.</strong> Waterbirds는 새 마스크가 있어 L10의 "ground-truth가 있는 데이터셋"에 해당한다. 배경 기여도 비율(BAR)이 곧 Attr%의 뒤집은 꼴. deletion/insertion은 faithfulness 지표로 그대로 쓴다</td>
+</tr>
+</tbody>
+</table>
+<p>L10에서 교수님이 말한 "설명을 평가하려면 정답이 있는 데이터셋이 필요하다"는 문장이 이 프로젝트의 정당성이다. Waterbirds는 새를 배경에 <strong>붙여서</strong> 만든 데이터라 어디가 새인지 픽셀 단위로 안다.</p>
+<hr />
+<h2 id="3-내가-추가로-배워야-할-것">3. 내가 추가로 배워야 할 것</h2>
+<p><strong>질문:</strong> 딥러닝 수업을 안 들었는데 가능한가?
+<strong>답: 가능하다. 모델 학습은 코드 60줄짜리 정해진 틀이고, 이 프로젝트는 새 모델을 만들지 않는다. 아래 7개만 채운다.</strong> (★ = 제안서 전에, ☆ = 11월 실험 전에)</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>배울 것</th>
+<th>왜 필요한가</th>
+<th>어디서 (분량)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>★1</td>
+<td><strong>transfer learning(전이 학습) 세 가지 꼴</strong> = scratch / fine-tuning / linear probe의 차이</td>
+<td>실험의 독립 변수 자체</td>
+<td>PyTorch 공식 튜토리얼 "Transfer Learning for Computer Vision" (1시간). <code>04_딥러닝참고</code> 기계 학습 4장 p.35~45(AlexNet~ResNet)로 구조 복습</td>
+</tr>
+<tr>
+<td>★2</td>
+<td><strong>Waterbirds·CelebA의 그룹 구조</strong>와 WGA 계산</td>
+<td>종속 변수</td>
+<td>Sagawa et al. 2020(Group DRO) 3절. 그룹 4개와 개수(아래 표)만 외우면 된다</td>
+</tr>
+<tr>
+<td>★3</td>
+<td><strong>DFR(Deep Feature Reweighting)</strong> = 학습 끝난 모델의 마지막 층만 그룹 균형 데이터로 다시 학습</td>
+<td>"특징은 이미 있는데 마지막 층이 shortcut을 고른다"는 2022~2023 핵심 발견. 우리 C(linear probe)의 해석 틀</td>
+<td>Kirichenko et al. 2023 1~3절, Izmailov et al. 2022 요약 (2시간)</td>
+</tr>
+<tr>
+<td>☆4</td>
+<td><strong>PyTorch 학습 루프</strong> = 데이터 로더 → forward → loss → backward → step</td>
+<td>돌리기</td>
+<td>기계 학습 2장 p.51~58(경사 하강)과 3장 p.45~46(미니배치 SGD)로 원리, 코드는 튜토리얼 1에 있다</td>
+</tr>
+<tr>
+<td>☆5</td>
+<td><strong>Captum 라이브러리</strong> = Grad-CAM·IG·Occlusion을 한 줄로 부르는 PyTorch 공식 라이브러리</td>
+<td>설명 지도 뽑기</td>
+<td>Captum 튜토리얼 "Interpreting vision with CNNs" (1시간). 수업에서 수식은 다 배웠다</td>
+</tr>
+<tr>
+<td>☆6</td>
+<td><strong>model selection(모델 고르기)</strong> = 어느 epoch의 가중치를 쓸지</td>
+<td>WGA는 평균 정확도와 반대로 움직여서, 평균으로 고르면 shortcut 모델을 뽑는다</td>
+<td>SubpopBench(Yang et al. 2023) 결론: worst-class accuracy로 고르는 것이 그룹 라벨 없이도 잘 됨</td>
+</tr>
+<tr>
+<td>☆7</td>
+<td><strong>Colab/학과 GPU 운용</strong> = 체크포인트 저장, 재시작</td>
+<td>3방식 × 2데이터 × 3seed = 18개 학습</td>
+<td>팀 내 경험자에게 1시간</td>
+</tr>
+</tbody>
+</table>
+<p>Waterbirds 그룹 표 (★2, Sagawa et al. 2020 기준, 학습 4,795장):</p>
+<table>
+<thead>
+<tr>
+<th>그룹</th>
+<th>정답</th>
+<th>배경</th>
+<th>학습 장수</th>
+<th>역할</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>땅새</td>
+<td>땅</td>
+<td>3,498</td>
+<td>다수(단서 일치)</td>
+</tr>
+<tr>
+<td>1</td>
+<td>땅새</td>
+<td>물</td>
+<td>184</td>
+<td>소수(단서 배신)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>물새</td>
+<td>땅</td>
+<td>56</td>
+<td><strong>최소 그룹, 보통 WGA가 여기서 나온다</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>물새</td>
+<td>물</td>
+<td>1,057</td>
+<td>다수(단서 일치)</td>
+</tr>
+</tbody>
+</table>
+<p>단서 일치 비율 = (3,498 + 1,057) / 4,795 ≈ 95%. 그래서 "Waterbirds-95"라고 부른다. 테스트 셋은 그룹을 균형 있게 섞어 두었으므로 테스트 평균 정확도도 shortcut에 벌점을 준다.</p>
+<hr />
+<h2 id="4-실험-설계">4. 실험 설계</h2>
+<p><strong>질문:</strong> 무엇을 돌리고 무엇을 재나?
+<strong>답: 아래 격자의 칸을 모두 채우고, 칸마다 성능 2개 + 설명 3개 지표를 적는다.</strong></p>
+<h3 id="4-1-격자">4-1. 격자</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Waterbirds (새 vs 배경)</th>
+<th>CelebA (금발 vs 성별)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A. scratch ResNet-50</td>
+<td>필수</td>
+<td>필수(학습 셋 16만 장 → 2만 장으로 줄여 사용)</td>
+</tr>
+<tr>
+<td>B. ImageNet 가중치 + full fine-tuning</td>
+<td>필수</td>
+<td>필수</td>
+</tr>
+<tr>
+<td>C. ImageNet 가중치 + linear probe</td>
+<td>필수</td>
+<td>필수</td>
+</tr>
+<tr>
+<td>D. B에 DFR 적용(마지막 층만 그룹 균형으로 재학습)</td>
+<td>선택(완화 실험)</td>
+<td>선택</td>
+</tr>
+<tr>
+<td>E. CLIP ViT-B/32 linear probe</td>
+<td>선택(foundation model 한 칸)</td>
+<td>선택</td>
+</tr>
+</tbody>
+</table>
+<p>seed 3개씩. 필수 칸만 돌리면 학습 18회. Waterbirds는 ResNet-50 224px 기준 T4 GPU에서 1 epoch 약 1분, scratch 100 epoch + fine-tuning 30 epoch + probe 30 epoch ≈ 방식당 1~2시간. CelebA 2만 장도 비슷하다. <strong>총 GPU 시간 약 20~30시간</strong>, Colab 무료로 가능하지만 유료(Pro) 하나 있으면 편하다.</p>
+<h3 id="4-2-지표">4-2. 지표</h3>
+<p><strong>성능 (모델이 shortcut에 의존하나):</strong></p>
+<ol>
+<li>평균 정확도(ID = 학습 분포와 같은 테스트).</li>
+<li><strong>WGA</strong>와 <strong>격차</strong> = 평균 − WGA. 격차가 클수록 shortcut 의존.</li>
+</ol>
+<p><strong>설명 (설명이 shortcut을 가리키나):</strong></p>
+<ol start="3">
+<li><strong>BAR(Background Attribution Ratio, 배경 기여도 비율)</strong> = 기여도 지도에서 배경 영역 양의 기여도 합 / 전체 양의 기여도 합. Waterbirds에서만 잰다. 새 마스크는 배포 파일에 없어서 CUB-200-2011 분할 마스크를 받아 같은 크기 조정을 해서 맞춘다. CelebA는 성별이 배경 영역이 아니라서 BAR를 쓰지 않는다. 1에 가까우면 설명이 배경을 본다. L10의 Attr%는 절댓값 합을 쓰고 BAR는 양의 기여도만 쓰므로, "Attr%를 배경 마스크에 적용한 변형"이라고 쓴다.</li>
+<li><strong>faithfulness(충실도)</strong> = deletion AUC(L09). 기여도 높은 픽셀부터 지울 때 점수가 빨리 떨어지면 설명이 모델을 잘 반영한다. 3번 지표가 "설명이 무엇을 가리키나"라면 4번은 "그 설명을 믿어도 되나"다. 둘을 같이 내야 Adebayo 2022의 반론(6절)을 피한다.</li>
+<li><strong>그룹별 BAR 차이</strong> = 그룹 0·3(단서 일치)과 그룹 1·2(단서 배신)에서 BAR가 다른가. shortcut 모델은 배신 그룹에서 배경을 더 본다는 가설을 직접 본다.</li>
+</ol>
+<p>설명 방법은 Grad-CAM(L06)과 IG(L07) 두 개를 기본으로, 시간이 되면 RISE(L09)를 더해 "방법 간 불일치"를 한 절 쓴다.</p>
+<h3 id="4-3-stress-test-3개">4-3. stress test 3개</h3>
+<table>
+<thead>
+<tr>
+<th>stress test</th>
+<th>방법</th>
+<th>보는 것</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S1. spurious 비율 95% → 100%</td>
+<td>학습 셋에서 그룹 1·2를 제거</td>
+<td>사전학습 모델이 소수 그룹 없이도 새를 보는가. 2026년 5월 논문이 쓴 설정</td>
+</tr>
+<tr>
+<td>S2. 배경 교체 OOD</td>
+<td>테스트 새를 반대 배경에 붙인 셋, 또는 마스크로 배경을 지운 "새만" / "배경만" 입력</td>
+<td>배경만 넣었을 때 정확도가 50% 근처면 shortcut 없음. 기계론적 확인이라 설명 지표의 교차 검증이 된다</td>
+</tr>
+<tr>
+<td>S3. 입력 노이즈</td>
+<td>가우시안 노이즈 σ를 올리며 설명의 안정성(SSIM) 측정</td>
+<td>"stable한 설명 ≠ faithful한 설명"(교수님 예시 RQ)을 한 줄 덧붙일 수 있다</td>
+</tr>
+</tbody>
+</table>
+<h3 id="4-4-가설과-예상-표">4-4. 가설과 예상 표</h3>
+<p>H1. 격차(평균 − WGA)는 A &gt; B &gt; C 순으로 줄 것이다. (DFR 계열 발견: 사전학습 특징 안에 새 정보가 이미 있어서 마지막 층만 새로 배워도 WGA가 오른다.)
+H2. 하지만 <strong>BAR는 그만큼 줄지 않는다.</strong> 특히 B(full fine-tuning)는 WGA가 오르는데 Grad-CAM은 여전히 배경을 칠한다. (Adebayo 2022: 기여도 지도는 실제 의존과 어긋날 수 있다. 언어 모델 사례로 Sun &amp; Troitskii 2026 워크숍 논문: fine-tuning 업데이트가 spurious 성분을 새로 심는다.)
+H3. S1(100%)에서는 A와 B 모두 WGA가 무너지고 C만 버틴다.</p>
+<table>
+<thead>
+<tr>
+<th>방식</th>
+<th>평균</th>
+<th>WGA</th>
+<th>격차</th>
+<th>BAR(Grad-CAM)</th>
+<th>예상 해석</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A</td>
+<td>낮음</td>
+<td>매우 낮음</td>
+<td>큼</td>
+<td>높음</td>
+<td>shortcut 그대로</td>
+</tr>
+<tr>
+<td>B</td>
+<td>높음</td>
+<td>중간</td>
+<td>중간</td>
+<td><strong>높음?</strong></td>
+<td>성능은 올랐지만 설명은 배경 → "숨었다"</td>
+</tr>
+<tr>
+<td>C</td>
+<td>높음</td>
+<td>높음</td>
+<td>작음</td>
+<td>중간</td>
+<td>특징은 있었고 마지막 층이 문제였다</td>
+</tr>
+</tbody>
+</table>
+<p>이 표가 예상과 다르게 나와도 보고서는 된다. B의 BAR가 낮게 나오면 "fine-tuning이 설명까지 바꿨다"가 결과다.</p>
+<hr />
+<h2 id="5-팀-역할과-일정">5. 팀 역할과 일정</h2>
+<p>4명 기준(3명이면 역할 2와 3을 합친다).</p>
+<table>
+<thead>
+<tr>
+<th>역할</th>
+<th>하는 일</th>
+<th>필요한 배경</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. 데이터·학습</td>
+<td>Waterbirds/CelebA 내려받기, 그룹 라벨, A·B·C 학습 루프, 체크포인트</td>
+<td>3절 ★1·☆4·☆7</td>
+</tr>
+<tr>
+<td>2. 설명 지표</td>
+<td>Captum으로 Grad-CAM·IG, BAR·deletion AUC 코드, 마스크 처리</td>
+<td>수업 4~7장 그대로. <strong>내가 맡기 적합</strong></td>
+</tr>
+<tr>
+<td>3. stress test·분석</td>
+<td>S1~S3 셋 생성, 결과 표·그림, 통계(seed 3개 평균±표준편차)</td>
+<td>3절 ★2·☆6</td>
+</tr>
+<tr>
+<td>4. 문헌·문서</td>
+<td>6절 논문 정리, 제안서·발표·보고서</td>
+<td>6절</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>날짜</th>
+<th>할 일</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10/13~10/16</td>
+<td>팀 합의. 각자 3절 ★ 항목. 역할 1이 Waterbirds + ResNet-50 B(fine-tuning) 1회 돌려 WGA 숫자 확인(기준: 평균 약 97%, WGA 약 70% 전후면 정상)</td>
+</tr>
+<tr>
+<td>10/17~10/21</td>
+<td>제안서 초안. 역할 2가 Grad-CAM BAR를 그 모델 하나에 계산해 "숫자가 나온다"는 그림 1장</td>
+</tr>
+<tr>
+<td>10/23</td>
+<td>제안서 제출(9절 틀)</td>
+</tr>
+<tr>
+<td>10/24~11/7</td>
+<td>필수 칸 18회 학습, 지표 코드 완성</td>
+</tr>
+<tr>
+<td>11/8~11/21</td>
+<td>stress test, 선택 칸(D·E), 그림·표</td>
+</tr>
+<tr>
+<td>11/22~발표</td>
+<td>발표 자료. 발표는 "표 1장 + 그림 2장"으로</td>
+</tr>
+<tr>
+<td>~12/18</td>
+<td>보고서</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="6-논문과-트렌드-무엇을-어디까지-읽나">6. 논문과 트렌드: 무엇을 어디까지 읽나</h2>
+<p><strong>질문:</strong> 관련 연구를 어떻게 엮으면 "최신"이 되나?
+<strong>답: 축 세 개로 묶는다. ① 사전학습 특징은 이미 좋다(2022~2023) → ② 그런데 fine-tuning이 shortcut을 심고 층마다 다르게 퍼진다(2025~2026) → ③ 설명이 그걸 잡아내는지는 미지수(2022, 2025).</strong></p>
+<h3 id="축-①-특징은-있고-마지막-층이-문제다">축 ①: 특징은 있고, 마지막 층이 문제다</h3>
+<table>
+<thead>
+<tr>
+<th>논문</th>
+<th>핵심 발견</th>
+<th>우리와의 연결</th>
+<th>읽을 범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sagawa et al., ICLR 2020, <strong>Group DRO</strong></td>
+<td>Waterbirds·CelebA 벤치마크를 만들었다. ERM(보통 학습)은 WGA가 낮고, 그룹별 최악 손실을 줄이면 오른다</td>
+<td>데이터셋 출처, baseline</td>
+<td>1~3절, 표 1</td>
+</tr>
+<tr>
+<td>Izmailov et al., NeurIPS 2022, <strong>On Feature Learning in the Presence of Spurious Correlations</strong></td>
+<td>ERM이 배운 특징에도 새 정보가 있다. <strong>사전학습 전략과 구조가 특징 질을 크게 바꾼다.</strong> Waterbirds WGA 97%</td>
+<td>A vs B/C를 비교하는 직접 근거. "pretraining strategy" 절을 우리 실험이 설명 지표로 확장한다</td>
+<td>요약, 4절(pretraining 비교), 표</td>
+</tr>
+<tr>
+<td>Kirichenko et al., ICLR 2023, <strong>DFR</strong></td>
+<td>마지막 층만 그룹 균형 데이터로 재학습하면 WGA가 대부분 회복</td>
+<td>우리 D 칸. "C가 좋으면 특징은 있었다"는 해석 틀</td>
+<td>1~3절</td>
+</tr>
+<tr>
+<td>Yang et al., ICML 2023, <strong>Change is Hard (SubpopBench)</strong></td>
+<td>알고리즘 20개, 데이터셋 12개, 모델 1만 개 이상 학습. worst-class 정확도로 모델 고르기가 그룹 라벨 없이도 효과적. WGA와 다른 지표 사이에 맞바꿈이 있다</td>
+<td>모델 선택 규칙(3절 ☆6)</td>
+<td>결론, 그림 "pretraining" 부분</td>
+</tr>
+</tbody>
+</table>
+<h3 id="축-②-fine-tuning은-shortcut을-심고-층마다-다르게-퍼진다-2025-2026-트렌드">축 ②: fine-tuning은 shortcut을 심고, 층마다 다르게 퍼진다 (2025~2026 트렌드)</h3>
+<table>
+<thead>
+<tr>
+<th>논문</th>
+<th>핵심 발견</th>
+<th>우리와의 연결</th>
+<th>읽을 범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sun &amp; Troitskii, <strong>ICML 2026 워크숍(Weight Space Symmetries)</strong>, Shortcuts in the Tail</td>
+<td>언어 모델(Qwen2.5·Gemma-3)의 fine-tuning 업데이트 ΔW = W_ft − W_base의 작은 특이값 성분에 spurious 상관이 몰린다. 초록은 "최대 5배"라 쓰지만 본문 표의 최대치는 68% 감소(약 3.1배). 이미지·CNN 실험은 없다</td>
+<td>언어 모델 쪽 유사 사례로만 인용. 이미지 CNN에 그대로 적용된다는 근거는 없다</td>
+<td>초록, 방법 1절, 그림 1</td>
+</tr>
+<tr>
+<td>Tsoy &amp; Konstantinov, <strong>arXiv 2025.10, On Measuring Localization of Shortcuts</strong></td>
+<td>shortcut은 특정 층에 몰리지 않고 퍼져 있다. <strong>얕은 층은 spurious 특징을 새로 넣고, 깊은 층은 core 특징을 잊는다.</strong> 데이터셋·구조가 분산의 87%를 설명. Waterbirds·CelebA·ResNet 사용</td>
+<td>우리와 같은 데이터·구조에서 scratch vs fine-tuned를 비교한 가장 가까운 논문. "layer-wise mitigation은 데이터셋별로 달라야 한다"는 결론이 우리 결과 해석에 쓰인다</td>
+<td>초록, 그림 2~3, 결론</td>
+</tr>
+<tr>
+<td>Shuieh et al., ICLR 2025 workshop</td>
+<td>SFT·DPO·KTO 후학습 방식마다 spurious 정도에 따른 반응이 다르다</td>
+<td>언어 모델 쪽 같은 질문. Related Work 한 줄</td>
+<td>초록만</td>
+</tr>
+<tr>
+<td><strong>Birds of a Feather Flock Together, arXiv 2026.05</strong></td>
+<td>사전학습 단계에서 합성 데이터로 shortcut을 막으면 Waterbirds 100%(소수 그룹 0장)에서도 WGA 90% 이상</td>
+<td>S1(100%) 설정의 출처. "사전학습이 shortcut을 막을 수 있다"는 반대 증거라서 Discussion에 꼭 넣는다</td>
+<td>초록, 설정 절</td>
+</tr>
+</tbody>
+</table>
+<h3 id="축-③-설명은-shortcut을-잡아내는가">축 ③: 설명은 shortcut을 잡아내는가</h3>
+<table>
+<thead>
+<tr>
+<th>논문</th>
+<th>핵심 발견</th>
+<th>우리와의 연결</th>
+<th>읽을 범위</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Adebayo, Muelly, Abelson, Kim, <strong>ICLR 2022, Post hoc Explanations may be Ineffective for Detecting Unknown Spurious Correlation</strong></td>
+<td>기여도·개념·학습점 설명 세 종류가, 단서를 모를 때 shortcut 검출에 약하다. <strong>shortcut에 의존하지 않는 모델에도 의존하는 것처럼 보일 수 있다</strong></td>
+<td>H2의 뼈대. 우리는 "단서를 아는" 설정이라 더 유리한 조건인데도 BAR와 WGA가 어긋나면 이 논문을 보강하는 결과</td>
+<td>1절, 4절(metrics), 그림 3</td>
+</tr>
+<tr>
+<td>Adebayo et al., NeurIPS 2018, Sanity Checks</td>
+<td>수업 L05·L10</td>
+<td>설명 방법 선택 근거. 통과한 것은 Gradient와 Grad-CAM뿐이다. Integrated Gradients는 가중치를 무작위로 바꿔도 지도가 크게 안 변해 통과하지 못했고, Guided Backprop은 탈락했다</td>
+<td>수업 노트로 충분</td>
+</tr>
+<tr>
+<td><strong>EDS(Explainer Divergence Scores), 2022</strong></td>
+<td>반대 입장: 일부 설명은 unknown spurious를 잡는다</td>
+<td>Related Work 한 줄</td>
+<td></td>
+</tr>
+<tr>
+<td>OSCAR, <strong>arXiv 2025.12</strong></td>
+<td>기여도 지도의 순위 상관으로 픽셀 공간에서 shortcut 위치를 찾는다</td>
+<td>BAR 외 두 번째 설명 지표 후보</td>
+<td>초록</td>
+</tr>
+<tr>
+<td>2026 shortcut 그룹 감사 논문(arXiv 2608.14051)</td>
+<td>CUB 마스크로 Waterbirds를 새/배경으로 나누고 상위 10% 기여도의 겹침을 잼. <strong>새 마스크는 그림의 13.4%</strong></td>
+<td><strong>BAR 계산 절차의 선례.</strong> 마스크 비율 13.4%는 BAR의 기준선(무작위 설명이면 BAR ≈ 0.866)</td>
+<td>방법 절</td>
+</tr>
+</tbody>
+</table>
+<h3 id="트렌드와-더-엮는-법-선택-하나만">트렌드와 더 엮는 법 (선택, 하나만)</h3>
+<ul>
+<li><strong>foundation model 한 칸(E):</strong> CLIP linear probe를 넣으면 "ImageNet 지도 학습 vs 이미지-텍스트 대조 학습" 사전학습 종류 비교가 된다. SpLiCE(2024)가 CLIP에서 "숲" 개념을 지우면 땅 위 물새 정확도 0.48 → 0.60이라 보고했다. 우리 BAR로 같은 현상을 보일 수 있다.</li>
+<li><strong>ΔW 꼬리 자르기(ICML 2026)를 B에 적용:</strong> 코드가 공개돼 있으면 반나절. "완화 뒤 설명이 바뀌는가"(교수님 예시 RQ 3번)를 한 칸으로 답한다.</li>
+<li><strong>층별 분석:</strong> Grad-CAM을 마지막 층 대신 layer2·layer3에서 뽑아 BAR를 층별로 그리면 localization 논문(축 ②)의 "얕은 층이 spurious를 넣는다"를 설명 지표로 확인하는 셈이다. 코드 변경 거의 없음.</li>
+</ul>
+<p>셋 다 하지 않는다. 필수 격자가 끝난 뒤 11월 둘째 주에 하나 고른다.</p>
+<hr />
+<h2 id="7-위험과-대책">7. 위험과 대책</h2>
+<table>
+<thead>
+<tr>
+<th>위험</th>
+<th>왜 생기나</th>
+<th>대책</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A(scratch)가 4,795장으로 아예 학습이 안 된다</strong></td>
+<td>ResNet-50은 ImageNet 120만 장용. 작은 데이터로 scratch면 평균 정확도도 낮아 B·C와 비교가 불공정</td>
+<td>(1) 데이터 증강(뒤집기·크롭)과 100 epoch 이상. (2) 그래도 낮으면 ResNet-18 scratch를 추가. (3) "평균 정확도가 같은 지점"끼리 비교하는 보조 표. <strong>A가 못 배우는 것 자체가 사전학습의 효과이므로 결과에 적는다</strong></td>
+</tr>
+<tr>
+<td>Grad-CAM 해상도가 7×7</td>
+<td>마지막 층 특징맵 크기</td>
+<td>마스크를 7×7로 내려서 BAR 계산 + IG(픽셀 해상도)로 교차 확인</td>
+</tr>
+<tr>
+<td>기여도 음수 처리</td>
+<td>IG는 음의 기여도가 있다</td>
+<td>양의 기여도만 쓰고 그렇게 썼다고 명시</td>
+</tr>
+<tr>
+<td>설명이 모델을 반영하지 않을 수 있다</td>
+<td>Adebayo 2022</td>
+<td>BAR만 내지 않고 deletion AUC와 S2(배경만 입력)를 같이 낸다. 셋이 같은 방향이면 믿는다</td>
+</tr>
+<tr>
+<td>모델 선택 편향</td>
+<td>평균 정확도로 체크포인트를 고르면 shortcut 모델</td>
+<td>검증 셋 WGA(또는 worst-class)로 고른다. 두 기준 결과를 둘 다 적는다</td>
+</tr>
+<tr>
+<td>CelebA 용량(1.3GB, 20만 장)</td>
+<td>다운로드·전처리 시간</td>
+<td>학습 2만 장·테스트 전체로 줄인다. 줄인 뒤 그룹 비율을 원본과 같게 맞춘다</td>
+</tr>
+<tr>
+<td>seed 간 WGA 변동이 크다</td>
+<td>그룹 2가 56장</td>
+<td>seed 3개 평균±표준편차. 차이가 표준편차 안이면 "차이 없음"으로 보고한다</td>
+</tr>
+<tr>
+<td>팀원 간 이해 격차</td>
+<td>모든 팀원이 핵심을 이해해야 함(공지)</td>
+<td>1절 표와 4-4 가설 표를 팀 공용 문서로 둔다</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="8-정밀하게-봐야-할-지점">8. "정밀하게" 봐야 할 지점</h2>
+<ul>
+<li><strong>BAR의 정의를 고정한다.</strong> 양의 기여도 합 기준인지, 상위 k% 픽셀의 배경 비율인지 하나를 정하고 끝까지 쓴다. 2026 감사 논문은 상위 10% 겹침, WSSS 논문은 합 비율을 썼다. 둘 다 계산해도 되지만 본문 표에는 하나만.</li>
+<li><strong>마스크 기준선.</strong> 새 마스크가 13.4%면 설명이 무작위일 때 BAR ≈ 0.866이다. BAR 0.8은 "배경을 많이 본다"가 아니라 "무작위보다 약간 새를 본다"다. 기준선을 표에 적는다.</li>
+<li><strong>그룹별로 쪼개서 본다.</strong> 전체 BAR 평균은 다수 그룹에 끌려간다. 그룹 1·2에서의 BAR가 핵심이다.</li>
+<li><strong>같은 모델에서 지표를 잰다.</strong> 체크포인트 하나로 성능·설명을 모두 재고, 체크포인트 선택 규칙을 적는다.</li>
+<li><strong>deletion 시 OOD 함정(L10 ROAR/ROAD).</strong> 픽셀을 0으로 지우면 그 자체가 분포 밖이다. ROAD식 보간 지우기를 쓰거나, "지우기 방식 때문일 수 있다"를 Limitations에 쓴다.</li>
+<li><strong>100% 설정은 검증 셋도 바뀐다.</strong> 소수 그룹을 지우면 검증 WGA를 못 잰다. 테스트에서만 재고 모델 선택은 평균으로 한다고 적는다(Birds of a Feather가 바로 이 설정).</li>
+</ul>
+<hr />
+<h2 id="9-제안서-2쪽-항목별-초안">9. 제안서(2쪽) 항목별 초안</h2>
+<table>
+<thead>
+<tr>
+<th>항목</th>
+<th>채울 내용</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Project title</td>
+<td>Does Pretraining Remove or Relocate Shortcuts? Comparing Shortcut Reliance and Explanations across Scratch, Fine-tuned, and Linear-probe Models</td>
+</tr>
+<tr>
+<td>Research Question</td>
+<td>같은 데이터·구조에서 학습 방식(scratch / full fine-tuning / linear probe)이 shortcut 의존(WGA 격차)과 설명의 shortcut 지향(BAR, faithfulness)을 어떻게 바꾸는가?</td>
+</tr>
+<tr>
+<td>Hypothesis</td>
+<td>H1 격차 A &gt; B &gt; C · H2 BAR는 격차만큼 줄지 않음(B에서 가장 어긋남) · H3 100% 설정에서 C만 유지</td>
+</tr>
+<tr>
+<td>출발점 논문</td>
+<td>Izmailov 2022(특징 질과 사전학습), Kirichenko 2023(DFR), Adebayo 2022(설명의 검출 한계), Sun &amp; Troitskii ICML 2026(fine-tuning이 심는 shortcut), Tsoy &amp; Konstantinov 2025(층별 localization)</td>
+</tr>
+<tr>
+<td>Dataset / Model</td>
+<td>Waterbirds(95%, 100%), CelebA 부분집합 / ResNet-50 (A·B·C), 선택 CLIP ViT-B/32</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>ERM full fine-tuning(B)이 기준. 비교 대상 A·C, 완화 baseline DFR(D)</td>
+</tr>
+<tr>
+<td>Evaluation metric</td>
+<td>평균 정확도, WGA, 격차 / BAR(Grad-CAM, IG), deletion AUC, 그룹별 BAR</td>
+</tr>
+<tr>
+<td>Stress test</td>
+<td>S1 spurious 95→100%, S2 배경 교체·배경만 입력, S3 노이즈 하 설명 안정성</td>
+</tr>
+<tr>
+<td>팀원별 역할</td>
+<td>5절 표</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="부록-출처">부록: 출처</h2>
+<ul>
+<li>Sagawa et al., Distributionally Robust Neural Networks (Group DRO), ICLR 2020 — Waterbirds·CelebA 설정과 그룹 개수.</li>
+<li>Izmailov, Kirichenko, Gruver, Wilson, On Feature Learning in the Presence of Spurious Correlations, NeurIPS 2022 — https://arxiv.org/abs/2210.11369</li>
+<li>Kirichenko, Izmailov, Wilson, Last Layer Re-Training is Sufficient for Robustness to Spurious Correlations (DFR), ICLR 2023.</li>
+<li>Yang, Zhang, Katabi, Ghassemi, Change is Hard: A Closer Look at Subpopulation Shift, ICML 2023 — https://proceedings.mlr.press/v202/yang23s.html</li>
+<li>Sun, Troitskii, Shortcuts in the Tail: Debiasing via Post-Hoc Spectral Compression of Fine-Tuning Updates, ICML 2026 — https://icml.cc/virtual/2026/76872</li>
+<li>Tsoy, Konstantinov, On Measuring Localization of Shortcuts in Deep Networks, arXiv 2510.26560 (2025-10) — https://arxiv.org/abs/2510.26560</li>
+<li>Adebayo, Muelly, Abelson, Kim, Post hoc Explanations may be Ineffective for Detecting Unknown Spurious Correlation, ICLR 2022 — https://arxiv.org/abs/2212.04629</li>
+<li>Explainer Divergence Scores (EDS), 2022 — https://arxiv.org/abs/2211.07650</li>
+<li>OSCAR: Localising Shortcut Learning in Pixel Space, arXiv 2512.18888 — https://arxiv.org/abs/2512.18888</li>
+<li>Discovery and Spatial Characterisation of Multiple Shortcut Groups for Auditing Vision Model Bias, arXiv 2608.14051 — https://arxiv.org/abs/2608.14051</li>
+<li>Birds of a Feather Flock Together, arXiv 2605.11107 (2026-05) — https://www.alphaxiv.org/abs/2605.11107.md</li>
+<li>SpLiCE: Interpreting CLIP with Sparse Linear Concept Embeddings, 2024 — https://arxiv.org/abs/2402.10376</li>
+<li>Shuieh et al., post-training(SFT/DPO/KTO) under spuriousness, ICLR 2025 workshop — https://iclr.cc/virtual/2025/35109</li>
+<li>Learning to Detour (BAR·SUR 지표 정의), 2024 — https://arxiv.org/abs/2405.18148</li>
+</ul></main></body></html>

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>실험 총정리와 발표 구성안</title>
+<style>
+:root{
+  --bg:#f5f6f9; --surface:#ffffff; --ink:#161b26; --muted:#566074; --line:#d7dce6;
+  --accent:#2a4fa8; --accent-soft:#e7edfa;
+  --font:"IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#11141a; --surface:#1a1f29; --ink:#e6e9ef; --muted:#9ba5b7; --line:#2e3644;
+  --accent:#93b2ff; --accent-soft:#1e2a47; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#11141a; --surface:#1a1f29; --ink:#e6e9ef; --muted:#9ba5b7; --line:#2e3644;
+  --accent:#93b2ff; --accent-soft:#1e2a47; color-scheme:dark }
+body{background:var(--bg);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.8;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:32px 72px;
+  word-break:keep-all;overflow-wrap:anywhere}
+.page{max-width:46em;margin:0 auto;display:flex;flex-direction:column;gap:14px;min-width:0}
+header .meta{color:var(--muted);font-size:.875rem}
+h1{font-size:1.8rem;line-height:1.3;font-weight:700;margin:6px 0 4px}
+h2{font-size:1.3rem;line-height:1.35;font-weight:700;margin:30px 0 0;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:1.05rem;line-height:1.4;font-weight:700;margin:16px 0 0}
+p{margin:0}
+ul,ol{margin:0;padding-left:1.3em;display:flex;flex-direction:column;gap:4px}
+.tw{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:6px;min-width:0}
+table{border-collapse:collapse;width:100%;font-size:.9rem;line-height:1.5;font-variant-numeric:tabular-nums}
+th,td{padding:7px 10px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+thead th{font-weight:600;font-size:.82rem;background:var(--bg)}
+td.n{white-space:nowrap;font-weight:600}
+.slide{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.slide .t{font-weight:700}
+code{font-family:ui-monospace,"Cascadia Mono",Consolas,monospace;font-size:.88em;background:var(--accent-soft);padding:1px 5px;border-radius:4px}
+@media print{ .slide,tr{break-inside:avoid} h2,h3{break-after:avoid} }
+</style></head>
+<body><div class="page">
+<header>
+<p class="meta">전형재 · 2026-12-08 밤</p>
+<h1>실험 총정리와 발표 구성안</h1>
+</header>
+
+<p>발표 맡은 사람 보라고 정리함. 1절은 지금까지 돌린 실험 전부를 한 표로, 2절은 가설별 답, 3절은 슬라이드 순서안, 4절은 B 몫이 들어갈 자리와 예상, 5절은 예상 질문.<br>
+B 몫은 4090에서 도는 중, A 추가 몫(<code>fixcues</code>)은 12/8 23:31부터 5070에서 도는 중(약 2시간 40분).<br>
+B 결과가 12/9 저녁까지 나오면 4절 표대로 슬라이드에 끼우고, 안 나오면 3절 12장 그대로 가고 B는 보고서(12/18)로.<br>
+그림 파일 이름은 zip(<code>발표자료/2_그림</code>) 기준. follow는 전부 corrected following, p=.99, seed 3개 평균.</p>
+
+<h2>1. 지금까지 돌린 실험</h2>
+<div class="tw"><table>
+<thead><tr><th>언제</th><th>실험</th><th>물은 것</th><th>나온 것</th><th>문서</th></tr></thead>
+<tbody>
+<tr><td class="n">~11/2</td><td>본 실험 27개 (scratch·LP·FT × p .10/.90/.99 × seed 3)</td><td>누가 패치를 더 따라가나, IG가 그걸 보여 주나</td><td>scratch .739 > FT .364 > LP .085. DeiT도 FT > LP</td><td>실험보고서.pdf</td></tr>
+<tr><td class="n">12/6</td><td>scratch·FT·LP 비교 다시 나눔</td><td>scratch 대 LP 차이는 무엇 때문인가</td><td>사전학습 효과 −37.5%p, 얼림 효과 −27.9%p</td><td>추가실험 1절</td></tr>
+<tr><td class="n">12/6</td><td>dM 분해 (dM = |v|·|dh|·cos)</td><td>FT는 왜 더 따라가나</td><td>FT는 feature가 46.7% 움직이고 head가 그 방향을 읽음(cos .79). LP는 9.6%, cos .36</td><td>추가실험 2절</td></tr>
+<tr><td class="n">12/6</td><td>p=.90 순위 다시 봄</td><td>p=.90에서 LP PSR이 더 큰 이유</td><td>틀린 색 클래스로 간 비율은 같음(7.0 / 7.1%). margin으로 보면 FT가 더 기댐</td><td>추가실험 3절</td></tr>
+<tr><td class="n">12/6</td><td>짝지은 IG</td><td>IG가 사진마다 의존 크기를 따라가나</td><td>Blur ρ LP .91, FT .75. FT−LP 차이 크기도 맞음(+7.6 대 +7.4). 절댓값 비율은 못 따라감</td><td>추가실험 4·5절</td></tr>
+<tr><td class="n">12/8 새벽</td><td>① 색 방향 9개 지우기</td><td>그 방향이 정말 지름길인가</td><td>.364 → .005. 무작위 9개는 변화 없음</td><td>추가실험 6절</td></tr>
+<tr><td class="n">12/8 새벽</td><td>② head만 p=.10으로 다시 맞추기</td><td>강의 p.10, DFR이 우리 모델에서도 맞나</td><td>따라가기 .002. 패치 없는 정확도는 p=.10 몸통보다 5점 낮음</td><td>추가실험 6절</td></tr>
+<tr><td class="n">12/8 새벽</td><td>③ layer4 + head만 풀기</td><td>몸통을 조금만 풀면 안전한가</td><td>.311로 전체 FT에 가까움</td><td>추가실험 6절</td></tr>
+<tr><td class="n">12/8 저녁</td><td>A 몫 <code>depth</code>: 블록 하나만 풀기, FT 학습률</td><td>어디를 풀면 지름길이 생기나</td><td>어느 블록이든 .27~.38. 첫 층만 풀어도 .384. 학습률 작을수록 더 따라감</td><td>A몫_결과 1·2절</td></tr>
+<tr><td class="n">12/8 저녁</td><td>A 몫 <code>cues</code>: 다른 단서 3종</td><td>LP < FT가 단서 종류와 상관없나</td><td>무늬·색조는 LP < FT, 전체 줄무늬는 LP .744 > FT .572</td><td>A몫_결과 4절</td></tr>
+<tr><td class="n">12/8 저녁</td><td>A 몫 설명 방법 20가지 (무늬 단서)</td><td>IG 말고 다른 방법은</td><td>IG·RISE·LIME·SHAP는 따라감, Gradient·SmoothGrad·Guided Backprop은 무작위 수준</td><td>A몫_결과 5절</td></tr>
+</tbody></table></div>
+
+<h2>2. 가설별 답</h2>
+<p>제안서(10/23) Main RQ: 같은 편향 자료에서 몸통을 얼리면(LP) FT보다 지름길에 덜 기대나?</p>
+<div class="tw"><table>
+<thead><tr><th>가설</th><th>답</th><th>근거</th></tr></thead>
+<tbody>
+<tr><td class="n">Main RQ</td><td>패치형 단서에선 그렇다. 다만 얼린 특징이 단서를 크게 담고 있으면 뒤집힘</td><td>색 .085 / .364, 무늬 .129 / .351, 줄무늬 .744 / .572 (LP / FT)</td></tr>
+<tr><td class="n">H1 LP < scratch</td><td>맞음. 근데 두 효과가 섞인 비교라 FT를 가운데 두고 나눔</td><td>사전학습 −37.5%p, 얼림 −27.9%p (교수님 11/13 지적 반영)</td></tr>
+<tr><td class="n">H2 선형으로 읽히면 LP도 탐</td><td>맞음</td><td>LP의 특징 이동 크기 순서(색 .096 < 무늬 .120 < 색조 .343 < 줄무늬 .732)와 LP follow 순서가 같음</td></tr>
+<tr><td class="n">H3 IG가 의존도를 따라감</td><td>부호 살린 짝지은 IG는 따라감, 절댓값 비율은 못 따라감</td><td>ρ .91 / .75 대 .53 / .18. 무늬 단서에서도 .87 / .77</td></tr>
+<tr><td class="n">추가: 왜 FT가 더</td><td>FT 몸통이 색을 9개 방향에 모아 크게 내보내고 head가 그걸 읽음</td><td>분해(cos .79) → 지우기(.005) → head 교체(.002)</td></tr>
+</tbody></table></div>
+
+<h2>3. 슬라이드 순서안</h2>
+<p>12장 + 예비 4장 기준. 다른 조 피드백 보면 교수님은 "RQ → 답 → 왜"가 분명한 구성, 그리고 방향을 직접 지워서 확인한 조를 제일 좋게 봤음.<br>
+그래서 "누가 더 따라가나"는 짧게, "왜 → 건드려서 확인"에 시간을 쓰는 쪽을 추천함. 슬라이드엔 제목, 그림, 숫자만 두고 설명은 말로.</p>
+
+<div class="slide"><p class="t">1. 제목</p><p>Does Freezing Pretrained Features Mitigate Shortcut Learning? 팀원 이름.</p></div>
+
+<div class="slide"><p class="t">2. 문제</p><p>사전학습 모델 가져다 쓸 때 몸통을 얼릴지(LP) 다 풀지(FT) 골라야 함. 얼리면 지름길에 덜 걸린다는 직관이 있음(강의 13번 p.10도 마지막 층만 고치라고 함).<br>
+근데 실제 자료에선 모델이 진짜로 뭘 봤는지 정답이 없어서 확인도, 설명 지도 채점도 못 함 (L10 "설명을 평가하려면 정답이 있는 데이터셋이 필요").</p><p>그림: <code>fig0_inputs.png</code></p></div>
+
+<div class="slide"><p class="t">3. 설계</p><p>CIFAR-10 224px, 오른쪽 아래 24×24 색 패치, 클래스마다 색 하나. 학습 때 p 확률로 라벨과 맞는 색.<br>
+시험: 맞는 색 / 틀린 색 / 패치 없음 세 가지. follow = 틀린 색 클래스로 간 비율 − 패치 없을 때 그 클래스로 간 비율.<br>
+scratch, LP, FT × p .10/.90/.99 × seed 3.</p></div>
+
+<div class="slide"><p class="t">4. RQ와 가설</p><p>Main RQ, H1, H2, H3 한 줄씩. 2절 표의 왼쪽 열.</p></div>
+
+<div class="slide"><p class="t">5. 누가 더 따라가나</p><p>scratch .739, FT .364, LP .085. 패치 없는 정확도 .457 / .858 / .762.<br>
+scratch 대 LP는 두 가지가 같이 달라서 FT를 가운데 둠: 사전학습 −37.5%p, 얼림 −27.9%p.<br>
+B cells가 나오면 2×2 표(사전학습 있음/없음 × 얼림/안 얼림)로 바꿈. 빈칸 하나가 무작위 몸통 얼림.</p><p>그림: <code>fig2_patch_reliance.png</code> 또는 표</p></div>
+
+<div class="slide"><p class="t">6. 왜 FT가 더: 분해</p><p>head가 선형이라 dM = |v|·|dh|·cos로 정확히 나뉨.<br>
+FT: feature 이동 46.7%, cos .79. LP: 9.6%, cos .36.</p><p>그림: <code>paired_decomp.png</code></p></div>
+
+<div class="slide"><p class="t">7. 건드려서 확인: 방향 지우기, head 교체</p><p>색 방향 9개 빼면 .364 → .005, 무작위 9개는 그대로.<br>
+head만 p=.10으로 다시 맞추면 .002. 패치 없는 정확도는 p=.10 몸통보다 5점 낮음.</p><p>그림: <code>fig_1208.png</code> 왼쪽 두 칸. 이 장이 발표에서 제일 중요함.</p></div>
+
+<div class="slide"><p class="t">8. 얼마나 풀면 생기나</p><p>블록 하나만 풀어도 .27~.38. 첫 층(파라미터 0.09%)만 풀어도 .384.<br>
+안전했던 건 head만 학습할 때뿐.</p><p>그림: <code>A몫_그림1_블록하나.png</code></p></div>
+
+<div class="slide"><p class="t">9. LP도 지름길을 탈 때 (H2)</p><p>단서를 바꾸면 줄무늬에서 LP .744 > FT .572.<br>
+LP의 특징 이동 순서와 follow 순서가 같음. 얼린 특징이 그 단서를 크게 담고 있으면 head 하나로도 읽음.<br>
+B vit가 나오면 오른쪽에 몸통 종류(ResNet, DeiT, DINO, CLIP)별 LP·FT 막대를 붙임.</p><p>그림: <code>A몫_그림2_단서종류.png</code></p></div>
+
+<div class="slide"><p class="t">10. IG는 그걸 보여 주나 (H3)</p><p>사진마다 짝지은 IG(맞는 색 대 틀린 색): Blur ρ LP .91, FT .75. FT−LP 차이 크기도 맞음(+7.6 대 +7.4).<br>
+패치 안 |IG| 비율은 못 따라감(.53 / .18). p=.10에서도 ρ .38~.53이 나와서 ρ만으론 의존 크기를 말 못 함.</p><p>그림: <code>paired_scatter.png</code></p></div>
+
+<div class="slide"><p class="t">11. 다른 설명 방법</p><p>무늬 단서에서 20가지 채점: IG·RISE·LIME·SHAP는 ρ .77~.95, Gradient·SmoothGrad·Guided Backprop은 0 근처(무작위 지도와 같음).<br>
+Occlusion .999는 정의상 나오는 값이라 빼고 말함.<br>
+B analyze가 나오면 색 패치 결과와 sanity check를 옆에 붙임.</p><p>그림 없음. A몫_결과 5절 표에서 8줄 정도 뽑아 씀.</p></div>
+
+<div class="slide"><p class="t">12. 결론과 한계</p><p>얼리면 덜 따라가지만 무조건은 아님. head 앞을 하나라도 풀면 지름길이 생기고, 얼린 특징이 단서를 크게 담으면 LP도 탐.<br>
+부호 살린 짝지은 IG는 이 차이를 따라감.<br>
+한계: 합성 패치 하나의 세계, ResNet-18 중심(DeiT 일부), CI가 seed 3개 기준, 고치는 방법·다른 backbone(CLIP 등)은 보고서에.</p></div>
+
+<h3>예비 슬라이드 (질문 나오면)</h3>
+<ul>
+<li>p=.90 순위 역전: 추가실험 3절 표</li>
+<li>FT 학습률: A몫_결과 2절 표 (작을수록 더 따라감, 10에폭 고정이라 단서 붙여야 함)</li>
+<li>패치 지우는 방법, 위치 옮기기: A몫_결과 3절 (회색·평균·흐림 거의 같음, 왼쪽 위로 옮기면 .03~.08)</li>
+<li>DeiT: 실험보고서, 13쪽 DeiT 문서</li>
+</ul>
+
+<h2>4. B 몫이 들어갈 자리와 예상</h2>
+<p>아래 "예상"은 전부 내 추측임. 근거는 지금까지 결과랑 논문. 결과 나오면 "예상" 열은 지우고 실제 숫자로 바꿀 것.<br>
+예상이 틀려도 발표가 무너지지 않게, 결과가 어느 쪽으로 나오든 할 말을 같이 적어 둠.</p>
+<div class="tw"><table>
+<thead><tr><th>B 단계</th><th>들어갈 슬라이드</th><th>예상</th><th>예상대로면</th><th>반대로 나오면</th></tr></thead>
+<tbody>
+<tr><td class="n">base</td><td>안 넣음 (보고서)</td><td>원래 27개와 1%p 안쪽으로 같음</td><td>보고서에 "재현됨" 한 줄</td><td>차이가 크면 B 결과 전체를 원래 숫자와 섞어 쓰면 안 됨. 먼저 확인</td></tr>
+<tr><td class="n">cells: 무작위 몸통 얼림</td><td>5번 (2×2 표로 바꿈)</td><td>패치 없는 정확도는 매우 낮고(.3~.5), follow는 높음. 무작위 합성곱도 색은 그대로 전달해서 head가 쉽게 읽음</td><td>"얼리기만 해서는 안 됨, 얼린 게 사전학습 특징이어야 덜 따라감". 사전학습 × 얼림이 서로 독립이 아님</td><td>무작위 몸통도 덜 따라가면 "얼림 자체가 막는다"가 되어 RQ 답이 더 강해짐. 그대로 쓰면 됨</td></tr>
+<tr><td class="n">cells: p=1.00</td><td>예비</td><td>세 전략 모두 follow가 .99보다 커짐. LP도 크게 오름</td><td>"예외가 하나도 없으면 LP도 지름길을 씀"</td><td>LP가 그대로 낮으면 9번 장 H2 설명(특징이 단서를 얼마나 담나)이 더 힘을 받음</td></tr>
+<tr><td class="n">analyze: 설명 방법 20가지 (색 패치, scratch 포함)</td><td>11번</td><td>무늬 단서 결과와 같은 순서. sanity check(가중치를 무작위로 바꿈)에서 Gradient·Guided Backprop 지도는 별로 안 변함 (Adebayo 2018과 같은 꼴)</td><td>11번 장을 "색 패치 + 무늬 두 단서에서 같은 순서"로 씀</td><td>색 패치에서 순서가 다르면 단서 따라 달라진다고 쓰고, IG만 두 단서 다 안정적이었다고 말함</td></tr>
+<tr><td class="n">analyze: 채널 탐지, 반응 곡선</td><td>예비</td><td>FT·scratch layer4에 패치 담당 채널이 LP(ImageNet 그대로)보다 많음. 색을 섞어 가면 follow가 점점 오르고 FT가 더 가파름</td><td>6·7번 장 "FT 몸통이 색을 모아 내보낸다"의 다른 증거로 한 줄</td><td>채널 수 차이가 없으면 방향(①)으론 보이는데 채널 하나하나론 안 보인다고 씀. 지장 없음</td></tr>
+<tr><td class="n">fixes: DFR, 층별 재학습</td><td>7번 보강</td><td>클래스당 400장 DFR은 우리 ②처럼 follow 0 근처, 10장은 일부만. 층별 재학습은 head만 해도 충분</td><td>"균형 자료가 조금만 있어도 head로 고쳐짐"</td><td>10장으로도 다 고쳐지면 더 좋은 소식. 그대로 씀</td></tr>
+<tr><td class="n">fixes: LP-FT</td><td>8번 보강</td><td>p=.99에서 LP로 시작해도 10에폭 FT 뒤엔 FT 쪽으로 감 (follow .2 이상). Trivedi 2023과 같은 방향</td><td>"LP-FT도 몸통을 풀면 지름길이 생김. 8번 장(블록 하나만 풀어도 생김)과 같은 이야기"</td><td>LP-FT가 낮게 남으면 Kumar 2022 쪽 근거. "시작점이 중요"로 8번에 한 줄</td></tr>
+<tr><td class="n">fixes: 재가중, Group DRO, 색 무작위 증강 등</td><td>예비 (보고서)</td><td>패치 색을 아는 방법(재가중, Group DRO, 색 무작위)은 follow를 크게 줄임. 모르는 방법(JTT, LfF)은 일부만</td><td>"고치는 방법은 단서를 알 때 잘 들음"</td><td>튜닝 없이 돌린 거라 어느 쪽이든 발표에선 결론 안 냄</td></tr>
+<tr><td class="n">vit: DeiT, DINO, CLIP</td><td>9번 (몸통 종류 추가)</td><td>DeiT·DINO는 FT > LP 그대로. CLIP LP는 ResNet LP보다 더 따라갈 수 있음 (CLIP 특징이 색·글자 같은 표면 정보를 많이 담는다는 보고가 있음). 가장 불확실한 칸</td><td>9번 장 결론 "무엇을 얼렸느냐가 중요"를 몸통 종류로도 보임</td><td>CLIP LP도 낮으면 "몸통이 달라도 패치형 단서에선 얼림이 막는다"로 5번 장을 강화</td></tr>
+<tr><td class="n">extra: SimCLR 뒤 LP</td><td>예비</td><td>색 증강 없이 SimCLR로 더 학습하면 몸통이 색을 더 담아서 LP follow가 오름. 색 증강을 켜면 낮음</td><td>9번 장 H2를 "학습 방법으로 특징의 색 정보를 바꾸면 LP follow도 바뀐다"로 직접 보임</td><td>차이 없으면 언급 안 함</td></tr>
+</tbody></table></div>
+<p>A 추가 몫 <code>fixcues</code>(오늘 밤 끝남)는 "고치는 방법이 색 패치 말고 무늬·색조·줄무늬에서도 듣나"임. 내 예상: DFR(400장)은 세 단서 모두 follow를 크게 줄임. 줄무늬 LP에서도 DFR이 들으면 "얼린 특징이 단서를 담고 있어도 균형 자료로 head만 고치면 됨"이라 9번 장 끝에 한 줄 붙이면 좋음.</p>
+<p>시간 배분 제안: B가 다 나와도 새로 넣는 건 5번 2×2(cells)와 9번 몸통 종류(vit) 두 군데만. 나머지는 예비 슬라이드. 발표 시간 안에 숫자가 너무 많아지면 교수님이 칭찬한 "RQ → 답 → 왜" 흐름이 흐려짐.</p>
+
+<h2>5. 예상 질문</h2>
+<div class="tw"><table>
+<thead><tr><th>질문</th><th>답 요지</th></tr></thead>
+<tbody>
+<tr><td>선행 연구와 차이? (모든 조가 받은 질문)</td><td>Kumar 2022는 FT가 특징을 비튼다, Kirichenko 2023(DFR)은 마지막 층만 다시 맞추면 된다고 함. 우리는 같은 자료에서 그 비틀림이 지름길 방향이라는 걸 분해와 방향 지우기로 보였고, 얼린 특징이 단서를 크게 담으면 LP도 탄다는 반례(줄무늬)를 냄. 새로움을 주장하진 않음.</td></tr>
+<tr><td>왜 합성 데이터?</td><td>정답(어디가 지름길인지, 얼마나 기대는지)을 알아야 설명 지도를 채점할 수 있음. p로 세기를 조절할 수 있음.</td></tr>
+<tr><td>scratch 대 LP 비교는 섞여 있지 않나?</td><td>그래서 FT를 가운데 두고 둘로 나눔(5번 장). 무작위 몸통을 얼린 칸은 B 몫에서 돌리는 중(나오면 2×2로 답).</td></tr>
+<tr><td>왜 방향이 9개?</td><td>색이 10개라 사진 하나에서 색끼리의 차이는 최대 9개 방향. 실제로 색 변화의 92.9%가 그 안에 있었음. 무작위 9개 대조로 개수 효과는 뺌.</td></tr>
+<tr><td>지우니까 정확도도 떨어진 건?</td><td>패치를 안 탄 FT p=.10에서도 같은 만큼(5점) 떨어짐. 그래서 "색이랑 물체가 섞였다"는 말은 안 함.</td></tr>
+<tr><td>head 교체 후 5점 차이는 손상인가?</td><td>같은 절차에서 5점 뒤진다는 것까지만 말함. 몸통까지 다시 학습한 비교는 없음.</td></tr>
+<tr><td>IG baseline은 왜 Blur?</td><td>Gray, Blur 둘 다 냄. Blur가 패치 없는 사진에 가까워서 ρ가 조금 높음(LP .91 대 .85). 결론은 같음.</td></tr>
+<tr><td>패치 attribution이 크면 의존한다는 뜻?</td><td>아님(교수님 11/13 지적). 절댓값 비율은 못 따라갔고, 맞는 색·틀린 색 짝의 부호 있는 차이만 따라감.</td></tr>
+</tbody></table></div>
+</div></body></html>

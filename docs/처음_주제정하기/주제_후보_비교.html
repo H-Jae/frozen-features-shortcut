@@ -1,0 +1,504 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>XAI 프로젝트 주제 후보 비교</title><style>
+:root { --bg:#f7f6f2; --card:#fff; --ink:#1d1d1f; --muted:#6b6b70; --line:#e2e0d9; --accent:#2f6fde; --th:#f0eee8; --code:#f3f1ec; --quote:#eef4ff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#16171a; --card:#1f2024; --ink:#ececee; --muted:#a0a0a8; --line:#34353b; --accent:#7aa7ff; --th:#2a2b31; --code:#2a2b31; --quote:#1f2a3d; } }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font-family:"Pretendard","Malgun Gothic","맑은 고딕",system-ui,sans-serif; font-size:16px; line-height:1.7; }
+main { max-width:960px; margin:0 auto; padding:32px 20px 80px; }
+h1 { font-size:28px; line-height:1.3; margin:0 0 18px; letter-spacing:-.3px; }
+h2 { font-size:22px; margin:40px 0 12px; padding-top:14px; border-top:2px solid var(--line); }
+h3 { font-size:18px; margin:26px 0 8px; }
+h4 { font-size:16px; margin:18px 0 6px; }
+p, li { word-break:keep-all; overflow-wrap:anywhere; }
+a { color:var(--accent); text-decoration:none; } a:hover { text-decoration:underline; }
+table { border-collapse:collapse; width:100%; margin:12px 0 18px; font-size:14.5px; background:var(--card); display:block; overflow-x:auto; }
+th, td { border:1px solid var(--line); padding:7px 10px; text-align:left; vertical-align:top; word-break:keep-all; overflow-wrap:break-word; }
+th { background:var(--th); font-weight:700; white-space:nowrap; }
+blockquote { margin:12px 0; padding:10px 14px; background:var(--quote); border-left:4px solid var(--accent); border-radius:0 8px 8px 0; }
+blockquote p { margin:4px 0; }
+code { background:var(--code); padding:1px 5px; border-radius:4px; font-size:.92em; font-family:Consolas,"D2Coding","Malgun Gothic",monospace; }
+pre { background:var(--code); padding:12px 14px; border-radius:8px; overflow-x:auto; }
+pre code { background:none; padding:0; }
+details { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:8px 14px; margin:12px 0; }
+summary { cursor:pointer; font-weight:700; color:var(--accent); }
+hr { border:none; border-top:1px solid var(--line); margin:28px 0; }
+input[type=checkbox] { transform:scale(1.15); margin-right:6px; }
+.toc { background:var(--card); border:1px solid var(--line); border-radius:10px; padding:10px 16px; margin:0 0 20px; font-size:14.5px; }
+.toc a { display:inline-block; margin:2px 10px 2px 0; }
+@media print { body { background:#fff; } details { border:none; } details > *:not(summary) { display:block; } }
+
+.slides { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; margin:10px 0 14px; }
+.slides figure { margin:0; border:1px solid #d9d6cd; border-radius:6px; overflow:hidden; background:#fff; break-inside:avoid; }
+.slides figure.crop { border-color:#9fb6d9; }
+.slides img { width:100%; display:block; }
+.slides figcaption { font-size:12px; color:#5f5f64; padding:3px 8px; border-top:1px solid #eee; }
+
+.pair { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:16px; align-items:start; margin:12px 0 18px; }
+.pair .slides { margin:0; }
+.pair-text { font-size:15px; line-height:1.6; }
+.pair-text > *:first-child { margin-top:0; }
+@media (max-width:760px) { .pair { grid-template-columns:1fr; } }
+pre { line-height: 125%; }
+td.linenos .normal { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: inherit; background-color: transparent; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #000000; background-color: #ffffc0; padding-left: 5px; padding-right: 5px; }
+.codehilite .hll { background-color: #ffffcc }
+.codehilite { background: #f8f8f8; }
+.codehilite .c { color: #3D7B7B; font-style: italic } /* Comment */
+.codehilite .err { border: 1px solid #F00 } /* Error */
+.codehilite .k { color: #008000; font-weight: bold } /* Keyword */
+.codehilite .o { color: #666 } /* Operator */
+.codehilite .ch { color: #3D7B7B; font-style: italic } /* Comment.Hashbang */
+.codehilite .cm { color: #3D7B7B; font-style: italic } /* Comment.Multiline */
+.codehilite .cp { color: #9C6500 } /* Comment.Preproc */
+.codehilite .cpf { color: #3D7B7B; font-style: italic } /* Comment.PreprocFile */
+.codehilite .c1 { color: #3D7B7B; font-style: italic } /* Comment.Single */
+.codehilite .cs { color: #3D7B7B; font-style: italic } /* Comment.Special */
+.codehilite .gd { color: #A00000 } /* Generic.Deleted */
+.codehilite .ge { font-style: italic } /* Generic.Emph */
+.codehilite .ges { font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+.codehilite .gr { color: #E40000 } /* Generic.Error */
+.codehilite .gh { color: #000080; font-weight: bold } /* Generic.Heading */
+.codehilite .gi { color: #008400 } /* Generic.Inserted */
+.codehilite .go { color: #717171 } /* Generic.Output */
+.codehilite .gp { color: #000080; font-weight: bold } /* Generic.Prompt */
+.codehilite .gs { font-weight: bold } /* Generic.Strong */
+.codehilite .gu { color: #800080; font-weight: bold } /* Generic.Subheading */
+.codehilite .gt { color: #04D } /* Generic.Traceback */
+.codehilite .kc { color: #008000; font-weight: bold } /* Keyword.Constant */
+.codehilite .kd { color: #008000; font-weight: bold } /* Keyword.Declaration */
+.codehilite .kn { color: #008000; font-weight: bold } /* Keyword.Namespace */
+.codehilite .kp { color: #008000 } /* Keyword.Pseudo */
+.codehilite .kr { color: #008000; font-weight: bold } /* Keyword.Reserved */
+.codehilite .kt { color: #B00040 } /* Keyword.Type */
+.codehilite .m { color: #666 } /* Literal.Number */
+.codehilite .s { color: #BA2121 } /* Literal.String */
+.codehilite .na { color: #687822 } /* Name.Attribute */
+.codehilite .nb { color: #008000 } /* Name.Builtin */
+.codehilite .nc { color: #00F; font-weight: bold } /* Name.Class */
+.codehilite .no { color: #800 } /* Name.Constant */
+.codehilite .nd { color: #A2F } /* Name.Decorator */
+.codehilite .ni { color: #717171; font-weight: bold } /* Name.Entity */
+.codehilite .ne { color: #CB3F38; font-weight: bold } /* Name.Exception */
+.codehilite .nf { color: #00F } /* Name.Function */
+.codehilite .nl { color: #767600 } /* Name.Label */
+.codehilite .nn { color: #00F; font-weight: bold } /* Name.Namespace */
+.codehilite .nt { color: #008000; font-weight: bold } /* Name.Tag */
+.codehilite .nv { color: #19177C } /* Name.Variable */
+.codehilite .ow { color: #A2F; font-weight: bold } /* Operator.Word */
+.codehilite .w { color: #BBB } /* Text.Whitespace */
+.codehilite .mb { color: #666 } /* Literal.Number.Bin */
+.codehilite .mf { color: #666 } /* Literal.Number.Float */
+.codehilite .mh { color: #666 } /* Literal.Number.Hex */
+.codehilite .mi { color: #666 } /* Literal.Number.Integer */
+.codehilite .mo { color: #666 } /* Literal.Number.Oct */
+.codehilite .sa { color: #BA2121 } /* Literal.String.Affix */
+.codehilite .sb { color: #BA2121 } /* Literal.String.Backtick */
+.codehilite .sc { color: #BA2121 } /* Literal.String.Char */
+.codehilite .dl { color: #BA2121 } /* Literal.String.Delimiter */
+.codehilite .sd { color: #BA2121; font-style: italic } /* Literal.String.Doc */
+.codehilite .s2 { color: #BA2121 } /* Literal.String.Double */
+.codehilite .se { color: #AA5D1F; font-weight: bold } /* Literal.String.Escape */
+.codehilite .sh { color: #BA2121 } /* Literal.String.Heredoc */
+.codehilite .si { color: #A45A77; font-weight: bold } /* Literal.String.Interpol */
+.codehilite .sx { color: #008000 } /* Literal.String.Other */
+.codehilite .sr { color: #A45A77 } /* Literal.String.Regex */
+.codehilite .s1 { color: #BA2121 } /* Literal.String.Single */
+.codehilite .ss { color: #19177C } /* Literal.String.Symbol */
+.codehilite .bp { color: #008000 } /* Name.Builtin.Pseudo */
+.codehilite .fm { color: #00F } /* Name.Function.Magic */
+.codehilite .vc { color: #19177C } /* Name.Variable.Class */
+.codehilite .vg { color: #19177C } /* Name.Variable.Global */
+.codehilite .vi { color: #19177C } /* Name.Variable.Instance */
+.codehilite .vm { color: #19177C } /* Name.Variable.Magic */
+.codehilite .il { color: #666 } /* Literal.Number.Integer.Long */
+.codehilite { background:none; }
+.codehilite .hll { background:#ffe7a3; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+.codehilite .linenos { color:#9b988f; padding-right:12px; user-select:none; }
+.codehilite pre:has(.linenos) { line-height:1.5; }
+
+.codehilite .tmark { font-family:"Malgun Gothic","맑은 고딕",sans-serif; font-style:normal; font-weight:700; color:#2f6fde; font-size:1.08em; }
+@media (prefers-color-scheme: dark) {pre { line-height: 125%; }
+td.linenos .normal { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+span.linenos { color: #6e7681; background-color: #0d1117; padding-left: 5px; padding-right: 5px; }
+td.linenos .special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+span.linenos.special { color: #e6edf3; background-color: #6e7681; padding-left: 5px; padding-right: 5px; }
+:root:not([data-theme="light"]) .codehilite .hll { background-color: #6e7681 }
+:root:not([data-theme="light"]) .codehilite { background: #0d1117; color: #E6EDF3 }
+:root:not([data-theme="light"]) .codehilite .c { color: #8B949E; font-style: italic } /* Comment */
+:root:not([data-theme="light"]) .codehilite .err { color: #F85149 } /* Error */
+:root:not([data-theme="light"]) .codehilite .esc { color: #E6EDF3 } /* Escape */
+:root:not([data-theme="light"]) .codehilite .g { color: #E6EDF3 } /* Generic */
+:root:not([data-theme="light"]) .codehilite .k { color: #FF7B72 } /* Keyword */
+:root:not([data-theme="light"]) .codehilite .l { color: #A5D6FF } /* Literal */
+:root:not([data-theme="light"]) .codehilite .n { color: #E6EDF3 } /* Name */
+:root:not([data-theme="light"]) .codehilite .o { color: #FF7B72; font-weight: bold } /* Operator */
+:root:not([data-theme="light"]) .codehilite .x { color: #E6EDF3 } /* Other */
+:root:not([data-theme="light"]) .codehilite .p { color: #E6EDF3 } /* Punctuation */
+:root:not([data-theme="light"]) .codehilite .ch { color: #8B949E; font-style: italic } /* Comment.Hashbang */
+:root:not([data-theme="light"]) .codehilite .cm { color: #8B949E; font-style: italic } /* Comment.Multiline */
+:root:not([data-theme="light"]) .codehilite .cp { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Preproc */
+:root:not([data-theme="light"]) .codehilite .cpf { color: #8B949E; font-style: italic } /* Comment.PreprocFile */
+:root:not([data-theme="light"]) .codehilite .c1 { color: #8B949E; font-style: italic } /* Comment.Single */
+:root:not([data-theme="light"]) .codehilite .cs { color: #8B949E; font-weight: bold; font-style: italic } /* Comment.Special */
+:root:not([data-theme="light"]) .codehilite .gd { color: #FFA198; background-color: #490202 } /* Generic.Deleted */
+:root:not([data-theme="light"]) .codehilite .ge { color: #E6EDF3; font-style: italic } /* Generic.Emph */
+:root:not([data-theme="light"]) .codehilite .ges { color: #E6EDF3; font-weight: bold; font-style: italic } /* Generic.EmphStrong */
+:root:not([data-theme="light"]) .codehilite .gr { color: #FFA198 } /* Generic.Error */
+:root:not([data-theme="light"]) .codehilite .gh { color: #79C0FF; font-weight: bold } /* Generic.Heading */
+:root:not([data-theme="light"]) .codehilite .gi { color: #56D364; background-color: #0F5323 } /* Generic.Inserted */
+:root:not([data-theme="light"]) .codehilite .go { color: #8B949E } /* Generic.Output */
+:root:not([data-theme="light"]) .codehilite .gp { color: #8B949E } /* Generic.Prompt */
+:root:not([data-theme="light"]) .codehilite .gs { color: #E6EDF3; font-weight: bold } /* Generic.Strong */
+:root:not([data-theme="light"]) .codehilite .gu { color: #79C0FF } /* Generic.Subheading */
+:root:not([data-theme="light"]) .codehilite .gt { color: #FF7B72 } /* Generic.Traceback */
+:root:not([data-theme="light"]) .codehilite .g-Underline { color: #E6EDF3; text-decoration: underline } /* Generic.Underline */
+:root:not([data-theme="light"]) .codehilite .kc { color: #79C0FF } /* Keyword.Constant */
+:root:not([data-theme="light"]) .codehilite .kd { color: #FF7B72 } /* Keyword.Declaration */
+:root:not([data-theme="light"]) .codehilite .kn { color: #FF7B72 } /* Keyword.Namespace */
+:root:not([data-theme="light"]) .codehilite .kp { color: #79C0FF } /* Keyword.Pseudo */
+:root:not([data-theme="light"]) .codehilite .kr { color: #FF7B72 } /* Keyword.Reserved */
+:root:not([data-theme="light"]) .codehilite .kt { color: #FF7B72 } /* Keyword.Type */
+:root:not([data-theme="light"]) .codehilite .ld { color: #79C0FF } /* Literal.Date */
+:root:not([data-theme="light"]) .codehilite .m { color: #A5D6FF } /* Literal.Number */
+:root:not([data-theme="light"]) .codehilite .s { color: #A5D6FF } /* Literal.String */
+:root:not([data-theme="light"]) .codehilite .na { color: #E6EDF3 } /* Name.Attribute */
+:root:not([data-theme="light"]) .codehilite .nb { color: #E6EDF3 } /* Name.Builtin */
+:root:not([data-theme="light"]) .codehilite .nc { color: #F0883E; font-weight: bold } /* Name.Class */
+:root:not([data-theme="light"]) .codehilite .no { color: #79C0FF; font-weight: bold } /* Name.Constant */
+:root:not([data-theme="light"]) .codehilite .nd { color: #D2A8FF; font-weight: bold } /* Name.Decorator */
+:root:not([data-theme="light"]) .codehilite .ni { color: #FFA657 } /* Name.Entity */
+:root:not([data-theme="light"]) .codehilite .ne { color: #F0883E; font-weight: bold } /* Name.Exception */
+:root:not([data-theme="light"]) .codehilite .nf { color: #D2A8FF; font-weight: bold } /* Name.Function */
+:root:not([data-theme="light"]) .codehilite .nl { color: #79C0FF; font-weight: bold } /* Name.Label */
+:root:not([data-theme="light"]) .codehilite .nn { color: #FF7B72 } /* Name.Namespace */
+:root:not([data-theme="light"]) .codehilite .nx { color: #E6EDF3 } /* Name.Other */
+:root:not([data-theme="light"]) .codehilite .py { color: #79C0FF } /* Name.Property */
+:root:not([data-theme="light"]) .codehilite .nt { color: #7EE787 } /* Name.Tag */
+:root:not([data-theme="light"]) .codehilite .nv { color: #79C0FF } /* Name.Variable */
+:root:not([data-theme="light"]) .codehilite .ow { color: #FF7B72; font-weight: bold } /* Operator.Word */
+:root:not([data-theme="light"]) .codehilite .pm { color: #E6EDF3 } /* Punctuation.Marker */
+:root:not([data-theme="light"]) .codehilite .w { color: #6E7681 } /* Text.Whitespace */
+:root:not([data-theme="light"]) .codehilite .mb { color: #A5D6FF } /* Literal.Number.Bin */
+:root:not([data-theme="light"]) .codehilite .mf { color: #A5D6FF } /* Literal.Number.Float */
+:root:not([data-theme="light"]) .codehilite .mh { color: #A5D6FF } /* Literal.Number.Hex */
+:root:not([data-theme="light"]) .codehilite .mi { color: #A5D6FF } /* Literal.Number.Integer */
+:root:not([data-theme="light"]) .codehilite .mo { color: #A5D6FF } /* Literal.Number.Oct */
+:root:not([data-theme="light"]) .codehilite .sa { color: #79C0FF } /* Literal.String.Affix */
+:root:not([data-theme="light"]) .codehilite .sb { color: #A5D6FF } /* Literal.String.Backtick */
+:root:not([data-theme="light"]) .codehilite .sc { color: #A5D6FF } /* Literal.String.Char */
+:root:not([data-theme="light"]) .codehilite .dl { color: #79C0FF } /* Literal.String.Delimiter */
+:root:not([data-theme="light"]) .codehilite .sd { color: #A5D6FF } /* Literal.String.Doc */
+:root:not([data-theme="light"]) .codehilite .s2 { color: #A5D6FF } /* Literal.String.Double */
+:root:not([data-theme="light"]) .codehilite .se { color: #79C0FF } /* Literal.String.Escape */
+:root:not([data-theme="light"]) .codehilite .sh { color: #79C0FF } /* Literal.String.Heredoc */
+:root:not([data-theme="light"]) .codehilite .si { color: #A5D6FF } /* Literal.String.Interpol */
+:root:not([data-theme="light"]) .codehilite .sx { color: #A5D6FF } /* Literal.String.Other */
+:root:not([data-theme="light"]) .codehilite .sr { color: #79C0FF } /* Literal.String.Regex */
+:root:not([data-theme="light"]) .codehilite .s1 { color: #A5D6FF } /* Literal.String.Single */
+:root:not([data-theme="light"]) .codehilite .ss { color: #A5D6FF } /* Literal.String.Symbol */
+:root:not([data-theme="light"]) .codehilite .bp { color: #E6EDF3 } /* Name.Builtin.Pseudo */
+:root:not([data-theme="light"]) .codehilite .fm { color: #D2A8FF; font-weight: bold } /* Name.Function.Magic */
+:root:not([data-theme="light"]) .codehilite .vc { color: #79C0FF } /* Name.Variable.Class */
+:root:not([data-theme="light"]) .codehilite .vg { color: #79C0FF } /* Name.Variable.Global */
+:root:not([data-theme="light"]) .codehilite .vi { color: #79C0FF } /* Name.Variable.Instance */
+:root:not([data-theme="light"]) .codehilite .vm { color: #79C0FF } /* Name.Variable.Magic */
+:root:not([data-theme="light"]) .codehilite .il { color: #A5D6FF } /* Literal.Number.Integer.Long */:root:not([data-theme="light"]) .codehilite { background:none; } :root:not([data-theme="light"]) .codehilite .hll { background:#5a4a1a; } }</style></head><body><main><h1 id="XAI-프로젝트-주제-후보-비교">XAI 프로젝트 주제 후보 비교</h1><nav class="toc"><a href="#1-결론">1. 결론</a><a href="#2-어떻게-골랐나">2. 어떻게 골랐나</a><a href="#3-A안-설명은-실제-의존을-따라가는가">3. A안: 설명은 실제 의존을 따라가는가</a><a href="#4-B안-설명-기반-신뢰도-점수는-분포-이동에서도-통하는가">4. B안: 설명 기반 신뢰도 점수는 분포 이동에서도 통하는가</a><a href="#5-떨어진-후보와-이유">5. 떨어진 후보와 이유</a><a href="#6-앞서-드린-말-중-틀린-것">6. 앞서 드린 말 중 틀린 것</a><a href="#7-교수님-연구실">7. 교수님 연구실</a><a href="#8-내기-전에-확인할-것">8. 내기 전에 확인할 것</a></nav>
+<p>작성 2026-10-21 · 제안서 마감 10/23 · 근거: 하위 agent 조사(교수님 연구실, 2025~2026 트렌드, 저비용 주제), Fable 채점자 2명 × 2회, 원문 논문 확인</p>
+<h2 id="1-결론">1. 결론</h2>
+<p><strong>어떤 주제로 가야 하나? 기본은 A안이고, 혁수가 세 가지를 확인해 주면 B안도 고를 수 있다.</strong></p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>A안 (추천)</th>
+<th>B안 (조건부)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>한 줄</td>
+<td>가짜 단서 의존 정도를 조절한 모델들에서, 설명이 실제 의존 정도를 따라가는지 잰다</td>
+<td>교수님 WWW의 "설명 기반 신뢰도 점수"가 사진이 망가져도 오답을 잘 잡아내는지 잰다</td>
+</tr>
+<tr>
+<td>출처</td>
+<td>준하 아이디어 + 안정성 실험을 stress test로 합침</td>
+<td>교수님 연구실 논문(WWW, CVPR 2024)의 확장</td>
+</tr>
+<tr>
+<td>교수님 예시 RQ</td>
+<td>1, 2, 5번</td>
+<td>6, 7, 8번</td>
+</tr>
+<tr>
+<td>학습</td>
+<td>ResNet-18 처음부터 학습 18번, 약 1.5 GPU시간</td>
+<td>없음 (추론만)</td>
+</tr>
+<tr>
+<td>데이터</td>
+<td>Imagenette 160px (약 100MB)</td>
+<td>ImageNet 검증셋 일부 + 손상 이미지를 직접 생성</td>
+</tr>
+<tr>
+<td>외부 의존</td>
+<td>없음</td>
+<td>WWW 코드, 세라프의 ImageNet, 연구실 중복 확인</td>
+</tr>
+<tr>
+<td>제안서</td>
+<td>초안 완성 (<a href="proposal/proposal.html">proposal.html</a>)</td>
+<td>항목별 초안만 있음 (4절)</td>
+</tr>
+</tbody>
+</table>
+<p>B안으로 가려면 혁수가 10/22 안에 세 가지를 확인해야 한다.</p>
+<ol>
+<li>WWW 코드(github.com/ailab-kyunghee/WWW)의 신뢰도 점수가 세라프에서 돌아가는가. README에 점수 계산 스크립트 설명이 없다.</li>
+<li>세라프에 ImageNet 검증셋(약 6.4GB)이 있는가.</li>
+<li>연구실에서 "WWW를 분포 이동에서 평가"하는 연구를 이미 하고 있지 않은가. 혁수 논문과 겹치지 않는가.</li>
+</ol>
+<p>하나라도 안 되면 A안으로 낸다. 두 안 모두 수업에서 배운 Grad-CAM, IG, Occlusion, RISE와 정답 있는 평가를 그대로 쓴다.</p>
+<h2 id="2-어떻게-골랐나">2. 어떻게 골랐나</h2>
+<p><strong>후보는 몇 개였고 누가 채점했나? 23개를 모아 Fable 채점자 두 명이 두 번 채점했다.</strong></p>
+<ul>
+<li><strong>후보 수집.</strong> agent 셋이 서로 다른 각도로 18개를 찾았다. 각도는 교수님 연구실과 남은 진도, 2025~2026 트렌드, 학습 없이 싸게 할 수 있는 주제다. 여기에 기존 주제 1·2와 팀 채팅에서 나온 3개(준하 2개, 혁수 선배 1개)를 더했다.</li>
+<li><strong>1차 채점.</strong> Fable 두 명이 독립적으로 매겼다. 한 명은 채점하는 교수님 관점(35점 만점), 한 명은 4~5주 안에 끝나는지 보는 조교 관점(30점 만점)이다.</li>
+<li><strong>2차 채점.</strong> 상위 후보와 팀 후보 9개를 다시 매겼다. 한 명은 치명적 결함과 선행 연구 중복을 찾았고, 한 명은 최소 실험 계획을 세웠다(각 10점 만점).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>후보</th>
+<th>1차 교수</th>
+<th>1차 조교</th>
+<th>2차 결함</th>
+<th>2차 계획</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A안: 준하 reliance calibration</strong></td>
+<td>(2차에서 추가)</td>
+<td></td>
+<td><strong>7.5 (1위)</strong></td>
+<td>6</td>
+</tr>
+<tr>
+<td>워터마크로 "안정 = 충실?" (A안에 합침)</td>
+<td><strong>32 (1위)</strong></td>
+<td><strong>30 (1위)</strong></td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td><strong>B안: WWW 신뢰도 점수 × 분포 이동</strong></td>
+<td>29</td>
+<td>19</td>
+<td>6</td>
+<td><strong>7.5 (1위)</strong></td>
+</tr>
+<tr>
+<td>배경 때문에 자신만만하게 틀린 예측 (B안에 합칠 수 있음)</td>
+<td>27</td>
+<td>29</td>
+<td>6</td>
+<td>7</td>
+</tr>
+<tr>
+<td>설명 방법끼리 왜 다른가 (OR/AND 단서)</td>
+<td>32</td>
+<td>25</td>
+<td>7</td>
+<td>6.5</td>
+</tr>
+<tr>
+<td>CLIP에 글자를 붙였을 때 설명이 글자를 가리키나</td>
+<td>31</td>
+<td>27</td>
+<td>6.5</td>
+<td>5.5</td>
+</tr>
+<tr>
+<td>주제 1: 학습 방식과 shortcut</td>
+<td>25</td>
+<td>21</td>
+<td>(A안에 흡수)</td>
+<td></td>
+</tr>
+<tr>
+<td>주제 2: 혁수 캡스톤 (뉴런 끄기)</td>
+<td>23</td>
+<td>19</td>
+<td>4</td>
+<td>4</td>
+</tr>
+<tr>
+<td>LLM 확신도 (혁수 선배)</td>
+<td></td>
+<td></td>
+<td>4.5</td>
+<td>3.5</td>
+</tr>
+<tr>
+<td>CoT 개념 probing (준하)</td>
+<td></td>
+<td></td>
+<td>3</td>
+<td>2.5</td>
+</tr>
+</tbody>
+</table>
+<p>두 채점자는 2차에서 1위가 갈렸다. 하지만 둘 다 "준하 안 + 워터마크 안정성 실험"을 합치는 안을 1위나 대안으로 꼽았다.</p>
+<h2 id="3-A안-설명은-실제-의존을-따라가는가">3. A안: 설명은 실제 의존을 따라가는가</h2>
+<p><strong>무엇을 하나? 의존 정도를 우리가 정해 놓고, 설명 방법이 그 정도를 맞히는지 채점한다.</strong></p>
+<ol>
+<li>Imagenette 사진의 한 클래스에 작은 색 패치(가짜 단서)를 붙인다. 붙이는 비율 p를 다섯 단계로 바꿔 ResNet-18을 처음부터 여러 개 학습한다.</li>
+<li>설명 없이 의존도를 잰다. 패치를 중립 패치로 바꿨을 때 목표 클래스 점수가 얼마나 떨어지는지가 의존도다. 중립 패치는 학습 때 모든 클래스에 고르게 붙여 둬서 모델에게 낯설지 않다.</li>
+<li>설명 방법 여섯 개가 패치 위치에 주는 기여도를 잰다.</li>
+<li>기여도가 의존도를 따라가는지 본다. 모델 평균 수준과 사진 한 장 수준 둘 다 본다.</li>
+</ol>
+<p><strong>선행 연구와 어떻게 다른가?</strong> BAM(Yang &amp; Kim, 2019)과 Zhou 외(AAAI 2022)가 의존 정도를 조절하고 attribution을 비교한 적이 있다. 둘 다 모델 평균만 봤다. 그래서 제안서는 "재현 + 사진 한 장 단위로 확장"이라고 쓴다. 넓히는 점은 네 가지다.</p>
+<ul>
+<li>사진 단위 보정 곡선</li>
+<li>기울기 기반과 제거 기반 방법의 대비</li>
+<li>의존하지 않는 모델에서 생기는 거짓 양성</li>
+<li>실제 의존을 정답으로 둔 안정성-충실도 검증</li>
+</ul>
+<p><strong>채점자가 짚은 함정과 반영 여부</strong></p>
+<table>
+<thead>
+<tr>
+<th>함정</th>
+<th>제안서 반영</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>p는 손잡이일 뿐이다. 가로축은 실제로 잰 의존도여야 한다</td>
+<td>반영 (5절)</td>
+</tr>
+<tr>
+<td>패치를 회색으로 지우면 그 자체가 낯선 입력이다</td>
+<td>반영. 단서 교체를 주 척도로, 회색·섞기는 stress test S2</td>
+</tr>
+<tr>
+<td>패치가 눈에 띄어서 칠해지는 것과 의존해서 칠해지는 것을 구분해야 한다</td>
+<td>반영 (S1: 크기·대비 바꾸기)</td>
+</tr>
+<tr>
+<td>Grad-CAM 7×7과 픽셀 지도의 해상도 차이</td>
+<td>반영. 격자 맞춘 값을 함께 낸다</td>
+</tr>
+<tr>
+<td>면적 보정 없는 Attr%는 균일 지도도 면적 비율만큼 나온다</td>
+<td>반영. 밀도비(1 = 우연)</td>
+</tr>
+<tr>
+<td>가장 안정한 설명은 상수 지도라는 이론(Yeh 2019)</td>
+<td>반영. 균일·Sobel 지도를 대조군으로</td>
+</tr>
+<tr>
+<td>imagenette2 검증 이미지 대부분이 ImageNet 학습 이미지다 (Fable 검수)</td>
+<td>반영. 기본은 처음부터 학습, 사전학습 미세조정은 S4</td>
+</tr>
+<tr>
+<td>160px에서 Grad-CAM layer4 칸(32px)이 단서(24px)보다 크다 (Fable 검수)</td>
+<td>반영. layer3(칸 16px)가 기본</td>
+</tr>
+<tr>
+<td>"표준화"가 정의되지 않아 H1을 못 잰다 (codex 검수)</td>
+<td>반영. log-odds 하락, 모델 안 표준화 없음</td>
+</tr>
+<tr>
+<td>색만 바꾸는 교체는 낯선 입력이다 (두 검수 모두)</td>
+<td>반영. 중립 패치를 학습 때 모든 클래스 5%에 넣음</td>
+</tr>
+<tr>
+<td>RQ가 둘이다 (두 검수 모두)</td>
+<td>반영. 이미지 단위 하나로, 모델 단위는 재현 확인</td>
+</tr>
+</tbody>
+</table>
+<p>역할은 준하가 설명 방법 구현과 그림, 혁수가 단서 심기와 학습·반사실 이미지, 형재가 측정 정의와 통계·문서다. 혁수는 선택 과제로 "단서에 반응하는 layer4 채널"을 분석할 수 있다. 혁수가 좋아하는 뉴런 해석과 이어지지만 회로 분석은 아니다.</p>
+<h2 id="4-B안-설명-기반-신뢰도-점수는-분포-이동에서도-통하는가">4. B안: 설명 기반 신뢰도 점수는 분포 이동에서도 통하는가</h2>
+<p><strong>무엇을 하나? 교수님 WWW가 "분포가 같을 때만" 보인 결과를 사진이 망가진 조건에서 다시 잰다.</strong></p>
+<p>WWW(Ahn, Kim &amp; Kim, CVPR 2024)는 예측의 설명 지도가 그 클래스의 전형적인 지도와 닮았는지로 신뢰도를 매긴다. ImageNet 검증셋에서 오답 탐지 AUROC가 0.903이었고, softmax 확신도는 0.808이었다. 이동된 분포에서는 평가하지 않았다.</p>
+<table>
+<thead>
+<tr>
+<th>제안서 항목</th>
+<th>초안</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RQ</td>
+<td>설명 기반 신뢰도 점수(예측의 기여도 지도와 클래스 전형 지도의 유사도)는 입력 분포가 바뀔 때도 softmax 확신도보다 오답을 잘 잡는가? 그 이득은 설명을 빼고 특징 거리만 남긴 대조군을 넘어서는가?</td>
+</tr>
+<tr>
+<td>가설</td>
+<td>H1 손상 세기 1→5에서 MSP의 오답 탐지 AUROC가 설명 점수보다 빨리 떨어진다. H2 깨끗한 데이터로 맞춘 temperature scaling은 이 차이를 메우지 못한다(예시 RQ 8). H3 마지막 층 특징의 클래스 평균 유사도 대조군을 넘는 설명 고유의 이득이 세기 3에서 AUROC 0.02 이상이다</td>
+</tr>
+<tr>
+<td>데이터·모델</td>
+<td>torchvision ResNet-50, ImageNet 검증셋 5,000장, 손상 4종(가우시안 노이즈, 디포커스 블러, 안개, JPEG) × 세기 1·3·5를 imagecorruptions로 직접 생성(ImageNet-C 66GB 다운로드 불필요). 선택: ImageNet-9 배경 바꾼 사진</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>MSP, entropy, energy, temperature-scaled MSP, 특징 프로토타입 대조군, 가중치 무작위 모델</td>
+</tr>
+<tr>
+<td>지표</td>
+<td>손상마다 오답 탐지 AUROC(bootstrap 신뢰구간), 설명 점수 − MSP 차이를 세기별로. 보조: AURC, ECE</td>
+</tr>
+<tr>
+<td>Stress test</td>
+<td>손상 종류·세기, 배경 이동(ImageNet-9), 프로토타입을 만드는 사진 수, 상위 뉴런 수 k</td>
+</tr>
+<tr>
+<td>최소 실험</td>
+<td>1주차는 형재가 5070에서 Grad-CAM 프로토타입 판으로 혼자 돌린다. 2주차는 혁수가 세라프에서 WWW 뉴런 지도로 바꾼다</td>
+</tr>
+<tr>
+<td>역할</td>
+<td>형재: 평가 프로토콜과 통계, Grad-CAM 판. 혁수: WWW 코드와 뉴런 개념 해석. 준하: 데이터·손상 생성·불확실성 baseline</td>
+</tr>
+</tbody>
+</table>
+<p><strong>B안의 위험.</strong> 손상이 심하면 정답 사진의 설명 지도도 함께 무너진다. 그러면 점수가 오답이 아니라 "손상"을 잡을 수 있으므로, 손상 조건마다 따로 AUROC를 내야 한다. 또 교수님 본인 연구의 확장이라 교수님이 어떻게 볼지는 혁수가 연구실에 물어봐야 안다.</p>
+<h2 id="5-떨어진-후보와-이유">5. 떨어진 후보와 이유</h2>
+<ul>
+<li><strong>주제 1(학습 방식과 shortcut).</strong> 정확도 쪽 비교가 DFR(ICLR 2023) 부록에 이미 있다. Waterbirds에서 scratch ResNet-50의 최악 그룹 정확도는 6.9%라 비교가 성립하지 않는다. "사전학습이 단서를 옮긴다"는 ModelDiff(ICML 2023)가 이미 보였다. 설명 지표를 검증한다는 좋은 부분은 A안에 들어갔다.</li>
+<li><strong>주제 2(혁수 캡스톤).</strong> 뉴런 몇 개만 꺼도 예측이 쉽게 바뀐다. 그래서 "고쳐졌다"를 정의하기 어렵다. BatchNorm 통계만 바꿔도 성능이 크게 오르므로 비교 기준을 넘기 어렵다. ImageNet-C가 66GB이고, 정답 라벨을 써서 고치는 것이라 진단용일 뿐이다. 혁수 연구실 논문과 겹칠 위험도 가장 크다.</li>
+<li><strong>CoT 개념 probing(준하).</strong> probe로 읽힌다고 모델이 그 정보를 쓰는 것은 아니다. 수업에서 LLM을 다루지 않았고, 모달리티를 하나로 하자는 팀 합의와도 어긋난다.</li>
+<li><strong>LLM 확신도(혁수 선배).</strong> 예시 RQ 6번과 맞지만 연구가 이미 많다(Kadavath 외 2022, semantic entropy Nature 2024). 수업 방법을 쓸 곳이 적다.</li>
+<li><strong>2순위로 남긴 것.</strong> 설명 방법끼리 왜 다른가(OR/AND 단서, 예시 RQ 4번)는 발상이 좋다. 다만 모델이 의도한 OR/AND 규칙을 실제로 배우게 만드는 게 까다롭다. CLIP 글자 공격은 학습이 없어 싸지만 수업에서 CLIP을 다루지 않았다.</li>
+</ul>
+<h2 id="6-앞서-드린-말-중-틀린-것">6. 앞서 드린 말 중 틀린 것</h2>
+<p>원문 논문을 열어 확인한 결과다. <a href="주제안_사전학습과_shortcut.html">주제안 문서</a> 맨 앞에도 같은 정정을 넣었다.</p>
+<ul>
+<li>"설명 지표로 본 연구는 아직 없다"는 틀렸다. Wang 외(AAAI 2025)가 비전-언어 모델에서 fine-tuning 방식별 attribution을 비교했다.</li>
+<li>"Shortcuts in the Tail"은 ICML 본 학회가 아니라 워크숍 논문이고, 언어 모델로만 실험했다.</li>
+<li>Sanity Check(Adebayo 2018)에서 Integrated Gradients는 통과하지 못했다. 통과한 것은 Gradient와 Grad-CAM이다.</li>
+<li>CelebA에서 배경 기여도 비율은 쓸 수 없다. 가짜 단서인 성별이 배경이 아니라 얼굴에 있다.</li>
+</ul>
+<h2 id="7-교수님-연구실">7. 교수님 연구실</h2>
+<p>김성태 교수님의 AMI 연구실(ami.khu.ac.kr)은 첫 번째 연구 방향이 "Explainable &amp; Trustworthy AI"다. 세부 주제는 개념 기반 설명, 뉴런 해석, 불확실성, OOD 탐지 넷이다. 이 과목과 관련된 최근 논문은 아래와 같다.</p>
+<ul>
+<li>LINe(CVPR 2023): 중요한 뉴런으로 OOD 탐지</li>
+<li>WWW(CVPR 2024): 뉴런 개념과 설명 기반 신뢰도</li>
+<li>혼합 증강이 해석 가능성에 주는 영향(Neural Networks 2025)</li>
+<li>개념 병목 모델 DANCE(NeurIPS 2025)</li>
+<li>SurgCheck(IPCAI 2026): 수술 VQA에서 VLM이 이미지보다 언어 지름길에 기댐</li>
+</ul>
+<p>A안은 "설명을 믿을 수 있나", B안은 "설명으로 신뢰도를 잴 수 있나"라서 둘 다 이 방향 안에 있다.</p>
+<h2 id="8-내기-전에-확인할-것">8. 내기 전에 확인할 것</h2>
+<ul>
+<li><strong>e-캠퍼스 과제 페이지.</strong> 마감 시각, LaTeX 템플릿, 참고문헌이 2쪽에 포함되는지 확인한다. 지금 초안은 본문이 2쪽에 들어가고 참고문헌 20개가 3쪽으로 넘어간다.</li>
+<li><strong>학번 표기.</strong> 템플릿이 요구하면 이름 옆에 넣는다.</li>
+<li><strong>혁수 확인.</strong> B안의 세 가지와 연구실 논문 중복 여부.</li>
+<li><strong>5070 환경.</strong> 지금 설치된 torch는 CPU 전용이다. 실험 전에 CUDA 12.8용 PyTorch를 새로 깔아야 한다.</li>
+</ul></main></body></html>

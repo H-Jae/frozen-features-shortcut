@@ -1,0 +1,15 @@
+{
+ "name": "dfr-lp-tint-n400-r0.10_p0.99_s0",
+ "arch": "resnet18",
+ "init": "run:lp-tint_p0.99_s0",
+ "reset_head": true,
+ "part": "head",
+ "cue": "tint",
+ "p": 0.1,
+ "seed": 0,
+ "method": "dfr",
+ "n_per_class": 400,
+ "lam": 0.01,
+ "src_p": 0.99,
+ "started": "2026-12-08 23:35:19"
+}

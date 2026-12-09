@@ -1,0 +1,10 @@
+{
+ "best_val_acc": 0.9791999459266663,
+ "best_epoch": 8,
+ "epochs": 10,
+ "total_sec": 191.3,
+ "finished": "2026-12-09 00:49:59",
+ "n_err": 310,
+ "n_conflict": 411,
+ "err_and_conflict": 303
+}

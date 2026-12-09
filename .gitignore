@@ -1,12 +1,14 @@
-# CIFAR-10 files (download again from the URL in the README)
+# CIFAR-10 files (download again from the URL in README_main_experiment.md)
 data/
 
 # Checkpoints (about 43 MB each; retraining reproduces them)
 *.pt
 *.pth
 
-# Written reports and the proposal are kept out of the repository
-docs/
+# Large result bundles go to GitHub Releases, not git
+*.tar
+*.tar.gz
+*.zip
 
 __pycache__/
 *.pyc

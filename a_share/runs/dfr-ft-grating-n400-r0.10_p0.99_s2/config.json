@@ -1,0 +1,15 @@
+{
+ "name": "dfr-ft-grating-n400-r0.10_p0.99_s2",
+ "arch": "resnet18",
+ "init": "run:ft-grating_p0.99_s2",
+ "reset_head": true,
+ "part": "head",
+ "cue": "grating",
+ "p": 0.1,
+ "seed": 2,
+ "method": "dfr",
+ "n_per_class": 400,
+ "lam": 0.01,
+ "src_p": 0.99,
+ "started": "2026-12-08 23:46:21"
+}

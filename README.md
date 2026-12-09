@@ -1,74 +1,79 @@
-# Shortcut learning: linear probing vs. full fine-tuning
+# Does Freezing Pretrained Features Mitigate Shortcut Learning?
 
-Code for our XAI course project proposal, "Does Freezing Pretrained Features Mitigate Shortcut Learning?"
+XAI(AI3008) 팀 프로젝트에서 전형재가 돌린 실험 전부. 제안서(10/23)부터 본 실험(10/31), 추가 분석(12/6), 개입 실험(12/8 새벽), A 몫(12/8 저녁 ~ 12/9 새벽)까지 코드, 숫자, 그림, 문서를 다 넣음.
+B 몫(4090) 결과는 여기 없음. 혁수 저장소 [hyukddddu/gpu-b-result](https://github.com/hyukddddu/gpu-b-result/releases/tag/release)에 있음.
 
-Main question: on the same biased training data, does freezing a pretrained backbone (linear probing, LP) reduce reliance on a shortcut patch compared with full fine-tuning (FT)? Training from scratch is included as a reference.
+## 먼저 볼 것
 
-The setup is CIFAR-10 with a 24x24 color patch in the bottom-right corner. Each class has its own color, and a training image gets the color of its true class with probability p (0.10, 0.90 or 0.99). We trained ResNet-18 with three strategies (LP, FT, Scratch) at three values of p with three seeds, 27 models in total.
+[`실험_전체_모음.pdf`](실험_전체_모음.pdf) 한 권에 다 들어 있음. 첫 두 쪽이 목차랑 전체 실험 표(언제, 뭘 물었고, 뭐가 나왔는지, 어느 문서 몇 절인지)이고, 그 뒤로 아래 문서 7개를 시간 순서대로 붙임. PDF 책갈피로 문서 사이를 건너뛸 수 있음.
 
-The numbers are in `results/summary.json` and `results/per_model.csv`, and the figures are in `results/figures/`.
-
-## What is in the repository
-
-Included: the code, `results/` (metrics and figures), and from `runs/` the configs, training logs (json) and evaluation outputs (npz files with test logits and IG attributions). With these you can run `python analyze.py` without a GPU and recompute every metric.
-
-Not included: the CIFAR-10 files (`data/`), the checkpoints (`runs/**/best.pt`, about 1.5 GB in total) and the written reports (`docs/` is git-ignored). You need checkpoints for `ig_cases.py` and for any new evaluation or IG run. Ask Hyeongjae for them or retrain with `driver.py` (training alone took 4.8 GPU hours). A run whose folder still has `done.json` is skipped, so delete that run's folder before retraining it.
-
-## Environment
-
-- We ran on an RTX 5070 12GB, CUDA 13.4 driver, Python 3.12, Windows.
-- Training, evaluation and IG need `torch==2.14.1+cu130` and `torchvision==0.29.1+cu130`
-  (`pip install --index-url https://download.pytorch.org/whl/cu130 torch==2.14.1 torchvision==0.29.1`).
-  Everything else came in as their dependencies; exact versions are in `requirements-lock.txt`. Pick the torch build that matches your CUDA version.
-- Analysis (`analyze.py`, `report.py`) needs numpy, scipy and matplotlib, and no torch. `report.py` also uses Pillow, which matplotlib installs.
-- Data: CIFAR-10 binary version, `https://www.cs.toronto.edu/~kriz/cifar-10-binary.tar.gz`,
-  md5 `c32a1d4ab5d03f1284b67883e8d87530` (matches the official value). Extract it to `data/raw/cifar-10-batches-bin/`.
-  We chose the binary version because it does not use pickle.
-- Pretrained weights: torchvision `ResNet18_Weights.IMAGENET1K_V1` (`resnet18-f37072fd.pth`, hash-checked on download).
-
-## How to run
-
-Run from the repository folder. The first seven commands need torch. The last two need only numpy, scipy and matplotlib.
-
-```
-python driver.py tune       # 6 settings per strategy, p=0.10, seed 100
-python driver.py select     # writes results/tuned.json
-python driver.py final      # 27 training runs + evaluation + IG + precision check
-python driver.py lplong     # follow-up: LP at p=0.99 for 60 epochs with weight decay 0 (evaluation only)
-python ig_cases.py          # cases where IG and behavior disagree (GPU, after final)
-python export_meta.py       # results/test_meta.npz (labels and draws used by the analysis)
-python figure_inputs.py     # results/figures/fig0_inputs.png (input examples, CPU)
-python analyze.py           # results/summary.json, per_model.csv, figures/
-python report.py            # docs/report.html (the report text is in Korean)
-```
-
-Finished runs are skipped, so if a command stops halfway you can run it again and it continues.
-
-## Files
-
-| File | What it does | Proposal section |
+| 문서 | 날짜 | 내용 |
 |---|---|---|
-| `common.py` | Reads CIFAR-10, fixed split, patch sampling (Eq. 1), color palette, GPU batching, models | 3.1 |
-| `train.py` | One training run; picks the checkpoint by ID validation accuracy | 3.2 |
-| `evaluate.py` | Saves logits for the 24 test variants | 4.1, 4.3 |
-| `ig.py` | IG, R_patch, completeness residual, 128-step convergence check, IG by patch size, heatmaps | 4.2 |
-| `driver.py` | Runs the stages (tune / select / final / lplong) | 5 |
-| `ig_cases.py` | Heatmaps for six images per model where IG and measured sensitivity disagree (selection rule fixed before looking at results) | 4.2 |
-| `analyze.py` | Metrics, seed mean and standard deviation, paired image bootstrap, Spearman correlation, figures | 5 |
-| `report.py` | Builds the HTML report; numbers, tables and figures come from summary.json | 5 |
-| `report_text.py` | Interpretation text for the report (Korean). Each directional claim has a data check (`need`), and `report.py` stops if the data disagrees | 5 |
+| `docs/01_제안서_1023.pdf` | 10/23 | 제출한 제안서 |
+| `docs/02_실험보고서_1031` | 10/31, 11/2 | 본 실험 27개 전체 보고서 + LP 60에폭 후속 |
+| `docs/03_초보자용_설명서_AtoZ_1103` | 11/3 | 실험을 처음부터 풀어 쓴 학습 자료 |
+| `docs/04_조원공유_1117` | 11/17 | 제안서부터 결과까지 요약 |
+| `docs/05_추가실험_1206_1208` | 12/6, 12/8 | 12/6 분석 1~5절, 12/8 새벽 개입 실험 6절 |
+| `docs/06_A몫_결과_1208_1209` | 12/8, 12/9 | A 몫 depth, cues, 설명 방법 20가지 + fixcues 6절 |
+| `docs/07_발표구성안_1208` | 12/8 밤 | 실험 한 표, 가설별 답, 슬라이드 순서안, 예상 질문 |
 
-## Design decisions the proposal left open
+PDF랑 HTML은 내용 같음. 표 복사할 땐 HTML이 편함.
+`docs/처음_주제정하기/`는 10월에 주제 고를 때 쓴 비교 문서, `docs/제안서_소스/`는 제안서 tex·bib 원본임.
 
-- Patch sampling is coupled across p. For each image we draw u ~ U(0,1) and a wrong color w (uniform over the other nine) once, then set `s = y if u < p else w`. Within a seed the patches are the same for every strategy, and the images with the correct color at p=0.90 are a subset of those at p=0.99.
-- The wrong color w and the draw u for test images are the same for all models. ID accuracy (training p) and independent OOD accuracy (p=0.10) use the prediction on x+ when u < p and on x- otherwise. Conflicting OOD is x- for every image.
-- Hyperparameters: each strategy gets a grid of the same size (3 learning rates x 2 weight decays), trained at p=0.10 with a tuning-only seed (100) and selected by ID validation accuracy. The chosen values are then fixed for every p and for seeds 0, 1, 2. Tuning per p would mix the effect of p (SQ1) with the effect of tuning.
-  The first LP grid was set low because in a smoke run the loss jumped to 3.9 at lr 0.1 (ImageNet features have norm about 28). After widening the grid twice under the rule below, 0.1 was best in the final setup (warmup + cosine, 15 epochs), 0.18 points above 0.03.
-- Grid-edge rule: if the best learning rate is at the edge of the grid, add one more step in that direction (`driver.LADDER`) and run both weight decays. The rule applies to every strategy, at most twice. We added it during tuning after the best learning rates for LP and FT landed on the upper edge (0.01 and 0.03), so that an undertrained model would not be read as robust to the shortcut. The number of settings can therefore differ between strategies.
-- Epochs: LP 15, FT 10, Scratch 40. SGD (momentum 0.9, Nesterov), batch 256, one warmup epoch then cosine decay. Training uses bf16 autocast.
-- Precision: test evaluation uses IEEE fp32 including convolutions (TF32, the cuDNN default, is turned off). IG uses fp32 tensors with TF32 convolutions, because IEEE is about 2.5 times slower. We measured the difference on the seed 0 models (6 models, the same 200 images computed both ways, `ig_precision.npz`).
-- Completion markers: `done.json` for training, `eval_done.json` for evaluation, `ig_done.json` for IG. Without the marker a step is recomputed even if its npz exists, since an interrupted save can leave a partial file. Calling a finished run again with a different lr or weight decay raises an error.
-- Upscaling is bilinear. Random crop uses reflection padding, because black is one of the patch colors and zero padding would add a black border.
-- Occlusion control: a gray square of the same area (24x24) placed over x+ at the center or the top-left.
-- Object blur: Gaussian sigma = 4, 8, 16 at 224px. The blurred IG baseline uses sigma = 16.
-- Follow-up `lplong` (2026-11-02, decided after seeing the main results): LP at p=0.99 stopped at 96.2% training accuracy. To check whether LP used the patch less because the head was undertrained, we retrained the head with the same seeds (0, 1, 2) and the same lr (0.1) for 60 epochs with weight decay 0, and ran evaluation only (`runs/lplong`, no IG). `analyze.py` keeps these three runs apart from the 27 main runs and writes them under `followup` in `summary.json`.
+follow는 전부 corrected following(틀린 색 붙였을 때 그 색 클래스로 간 비율 − 패치 없을 때 그 클래스로 간 비율). 대괄호랑 ±는 seed 3개로 낸 95% CI.
+
+## 폴더
+
+```
+실험_전체_모음.pdf      문서 7개 + 목차·전체 실험 표
+docs/                   문서 원본 (PDF, HTML), _합치기.py로 모음 PDF 다시 만듦
+*.py                    본 실험 + 12/6, 12/8 실험 코드 (이 폴더에서 실행)
+results/                본 실험·12/6·12/8 숫자(csv, json)와 그림(png)
+runs/final/             본 실험 27개 모델별 설정, 학습 로그, test logits, IG (npz)
+runs/tune/              학습률·weight decay 고른 기록
+runs/lplong/            LP 60에폭 후속
+runs/depth/             12/8 새벽 얼리는 깊이 실험 (head만, layer4+head)
+a_share/                A 몫 + fixcues 결과 (코드는 박준하 저장소)
+README_main_experiment.md   본 실험 코드 설명, 환경, 실행 순서 (영어, 11/19에 쓴 것)
+```
+
+## 본 실험 (10/31 ~ 11/2)
+
+CIFAR-10 224px, 오른쪽 아래 24×24 색 패치, 클래스마다 색 하나. 학습 때 p 확률로 라벨과 맞는 색을 붙임. ResNet-18을 scratch, LP, FT 세 가지로, p .10/.90/.99, seed 3개 = 27개 학습함.
+코드 설명, 환경, 실행 순서는 [`README_main_experiment.md`](README_main_experiment.md)에 있음. GPU 없이도 `python analyze.py`로 숫자 전부 다시 낼 수 있음.
+
+## 12/6 추가 분석, 12/8 새벽 개입 실험
+
+새로 학습한 건 12/8의 `freeze_depth.py`(head만, layer4 + head)와 `intervene.py`의 head 다시 맞추기뿐이고, 나머지는 본 실험 체크포인트 그대로 씀.
+
+| 코드 | 날짜 | 하는 일 | 결과 |
+|---|---|---|---|
+| `ig_paired.py` | 12/6 | 같은 사진에 맞는 색 / 틀린 색 붙여 짝지은 IG 계산 (GPU) | `runs/final/*/ig_paired.npz` |
+| `analyze_paired.py` | 12/6 | 짝지은 IG 집계 | `results/ig_paired_summary.json` |
+| `feat_decomp.py` | 12/6 | dM = \|v\|·\|dh\|·cos 분해, scratch·LP·FT 행동 지표 | `results/feat_decomp.json` |
+| `figs_paired.py` | 12/6 | 12/6 그림 3장 | `results/figures/paired_*.png` |
+| `intervene.py` | 12/8 | 색 방향 지우기, head만 p=.10으로 다시 맞추기 | `results/intervene.json` |
+| `freeze_depth.py` | 12/8 | layer4 + head만 풀어서 학습 | `runs/depth/`, `results/freeze_depth.json` |
+| `figs_1208.py` | 12/8 | 12/8 그림 1장 | `results/fig_1208.png` |
+
+## A 몫 (12/8 저녁 ~ 12/9 새벽)
+
+준하 저장소 [JunaPark831/shortcut-xai-experiments](https://github.com/JunaPark831/shortcut-xai-experiments) commit `b40f37e` 코드를 고치지 않고 5070에서 돌림(CHUNK=128만 줌). 코드는 그 저장소에 있어서 여기엔 결과만 넣음.
+
+- `depth`, `cues`: 12/8 16:25 ~ 20:34. 학습 78개, 평가 78개, 설명 지도 2개 모델.
+- `fixcues`: 12/8 23:31 ~ 12/9 01:59. DFR, Group DRO, JTT를 세 단서에 붙임.
+
+| 위치 | 내용 |
+|---|---|
+| `a_share/results/runs.csv` | 모델 150개 한 줄씩. 문서의 follow는 `follow_excess` 열 |
+| `a_share/results/groups.csv` | 조건별 seed 3개 평균과 95% CI (`_ci` 열) |
+| `a_share/results/attrib.csv` | 모델 × 설명 방법별 점수 (rho, share, del_auc 등) |
+| `a_share/runs/*/` | 모델별 config, 학습 로그, done 표시 (json) |
+| `a_share/logs/` | 실행 로그 (`run.log` = depth·cues, `run_fixcues.log` = fixcues, `smoke*` = 축소판 점검) |
+| `a_share/figures/` | 06 문서 그림 2장과 그린 코드 |
+
+## 저장소에 없는 것
+
+- 모델별 test logits·설명 지도 npz 중 A 몫 것(1.45GB)은 용량 때문에 [Releases](../../releases)에 `a_share_runs_npz.tar`로 올림. 풀면 `runs/<모델>/test_logits.npz`, `attrib.npz`가 나옴. `a_share/` 안에서 풀면 json이랑 같은 폴더에 들어감.
+- 체크포인트(`*.pt`, 본 실험 쪽 1.8GB, A 몫 3.9GB)는 안 올림. 필요하면 말해 주면 따로 줌. 다시 학습해도 나옴.
+- CIFAR-10 원본(`data/`)은 README_main_experiment.md의 주소에서 받으면 됨.

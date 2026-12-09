@@ -1,0 +1,15 @@
+{
+ "name": "dfr-lp-grating-n10-r0.10_p0.99_s0",
+ "arch": "resnet18",
+ "init": "run:lp-grating_p0.99_s0",
+ "reset_head": true,
+ "part": "head",
+ "cue": "grating",
+ "p": 0.1,
+ "seed": 0,
+ "method": "dfr",
+ "n_per_class": 10,
+ "lam": 0.1,
+ "src_p": 0.99,
+ "started": "2026-12-08 23:36:33"
+}

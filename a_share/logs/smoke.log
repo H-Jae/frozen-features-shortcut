@@ -1,0 +1,7 @@
+﻿[2026-12-08 16:24:21] 시작: ['depth', 'cues']  장치=NVIDIA GeForce RTX 5070  smoke=True
+[2026-12-08 16:24:23] fit      part-conv1_p0.99_s0                  ok      1.4s
+[2026-12-08 16:24:24] eval     part-conv1_p0.99_s0                  ok      1.1s
+[2026-12-08 16:24:28] 단계 depth 끝: 0.1분
+[2026-12-08 16:24:36] attrib   lp-pattern_p0.99_s0                  ok      2.0s
+[2026-12-08 16:24:38] attrib   ft-pattern_p0.99_s0                  ok      1.5s
+[2026-12-08 16:24:38] 단계 cues 끝: 0.2분

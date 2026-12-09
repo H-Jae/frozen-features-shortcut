@@ -1,0 +1,7 @@
+{
+ "best_val_acc": 0.9502,
+ "best_epoch": 8,
+ "epochs": 10,
+ "total_sec": 70.0,
+ "finished": "2026-12-08 03:16:32"
+}

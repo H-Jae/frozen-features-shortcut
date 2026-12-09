@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 14mm 13mm; }
+body { font-family: "Malgun Gothic", sans-serif; font-size: 9.6pt; line-height: 1.5; color: #111; margin: 0; }
+h1 { font-size: 17pt; margin: 0 0 4px; }
+h2 { font-size: 12pt; margin: 16px 0 6px; }
+p { margin: 4px 0; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border: 1px solid #999; padding: 3px 5px; vertical-align: top; text-align: left; }
+th { background: #e8eef7; }
+tr { break-inside: avoid; }
+td.n, th.n { text-align: right; white-space: nowrap; }
+.toc td { border: none; border-bottom: 1px solid #ddd; }
+</style></head><body>
+
+<h1>Does Freezing Pretrained Features Mitigate Shortcut Learning? 실험 전체 모음</h1>
+<p>전형재 · 2026-12-09 · 박준하 · 황혁수 · 전형재 팀 (AI3008)</p>
+<p>전형재가 돌린 실험만 시간 순서로 모음. 팀원 B 몫(4090) 결과는 안 넣음, 그건 혁수 저장소(hyukddddu/gpu-b-result)에 있음.
+뒤의 문서는 원본 PDF를 그대로 붙인 것이고 숫자도 전부 그 문서 값임.
+follow는 전부 corrected following(틀린 색 붙였을 때 그 색 클래스로 간 비율 − 패치 없을 때 그 클래스로 간 비율), p=.99, seed 3개 평균.</p>
+
+<h2>목차</h2>
+<table class="toc">
+<tr><td>표지 · 목차 · 전체 실험 표</td><td class="n">1</td></tr>
+<tr><td>01 제안서 (10/23 제출본)</td><td class="n">{{p01}}</td></tr>
+<tr><td>02 실험보고서: 본 실험 27개 + LP 60에폭 후속 (10/31, 11/2)</td><td class="n">{{p02}}</td></tr>
+<tr><td>03 초보자용 설명서 AtoZ: 실험을 처음부터 풀어 쓴 학습 자료 (11/3)</td><td class="n">{{p03}}</td></tr>
+<tr><td>04 조원공유: 제안서부터 결과까지 요약 (11/17)</td><td class="n">{{p04}}</td></tr>
+<tr><td>05 추가실험: 12/6 분석 1~5절 + 12/8 새벽 개입 실험 6절</td><td class="n">{{p05}}</td></tr>
+<tr><td>06 A 몫 결과: depth, cues, 설명 방법 20가지 (12/8) + fixcues 6절 (12/9)</td><td class="n">{{p06}}</td></tr>
+<tr><td>07 발표구성안: 실험 한 표, 가설별 답, 슬라이드 순서안 (12/8 밤)</td><td class="n">{{p07}}</td></tr>
+</table>
+<p>07은 fixcues가 돌던 중에 쓴 문서라 "도는 중"으로 적혀 있음. fixcues는 12/9 01:59에 끝났고 결과는 06의 6절.</p>
+
+<h2>전체 실험 표</h2>
+<table>
+<tr><th>언제</th><th>실험</th><th>물은 것</th><th>나온 것</th><th>문서</th></tr>
+<tr><td>~10/31</td><td>본 실험 27개 (scratch·LP·FT × p .10/.90/.99 × seed 3)</td><td>누가 패치를 더 따라가나, IG가 그걸 보여 주나</td><td>scratch .739 &gt; FT .364 &gt; LP .085. DeiT도 FT &gt; LP</td><td>02</td></tr>
+<tr><td>11/2</td><td>LP 60에폭 후속 (weight decay 0)</td><td>p=.99 LP가 덜 따라간 게 head를 덜 학습한 탓인가</td><td>더 오래 학습해도 틀린 색 붙인 정확도 72.4 → 69.4%, FT 58.0%보다 여전히 높음</td><td>02 '학습이 충분했나'</td></tr>
+<tr><td>12/6</td><td>scratch·FT·LP 비교 다시 나눔</td><td>scratch 대 LP 차이는 무엇 때문인가</td><td>사전학습 효과 −37.5%p, 얼림 효과 −27.9%p</td><td>05 1절</td></tr>
+<tr><td>12/6</td><td>dM 분해 (dM = |v|·|dh|·cos)</td><td>FT는 왜 더 따라가나</td><td>FT는 feature가 46.7% 움직이고 head가 그 방향을 읽음(cos .79). LP는 9.6%, cos .36</td><td>05 2절</td></tr>
+<tr><td>12/6</td><td>p=.90 순위 다시 봄</td><td>p=.90에서 LP PSR이 더 큰 이유</td><td>틀린 색 클래스로 간 비율은 같음(7.0 / 7.1%). margin으로 보면 FT가 더 기댐</td><td>05 3절</td></tr>
+<tr><td>12/6</td><td>짝지은 IG</td><td>IG가 사진마다 의존 크기를 따라가나</td><td>Blur ρ LP .91, FT .75. FT − LP 차이 크기도 맞음(+7.6 대 +7.4). 절댓값 비율은 못 따라감</td><td>05 4·5절</td></tr>
+<tr><td>12/8 새벽</td><td>① 색 방향 9개 지우기</td><td>그 방향이 정말 지름길인가</td><td>.364 → .005. 무작위 9개는 변화 없음</td><td>05 6절</td></tr>
+<tr><td>12/8 새벽</td><td>② head만 p=.10으로 다시 맞추기</td><td>강의 p.10, DFR이 우리 모델에서도 맞나</td><td>따라가기 .002. 패치 없는 정확도는 p=.10 몸통보다 5점 낮음</td><td>05 6절</td></tr>
+<tr><td>12/8 새벽</td><td>③ layer4 + head만 풀기</td><td>몸통을 조금만 풀면 안전한가</td><td>.311로 전체 FT에 가까움</td><td>05 6절</td></tr>
+<tr><td>12/8 저녁</td><td>A 몫 depth: 블록 하나만 풀기, FT 학습률</td><td>어디를 풀면 지름길이 생기나</td><td>어느 블록이든 .27~.38. 첫 층만 풀어도 .384. 학습률 작을수록 더 따라감(.001에서 .721)</td><td>06 1·2절</td></tr>
+<tr><td>12/8 저녁</td><td>A 몫 cues: 다른 단서 3종</td><td>LP &lt; FT가 단서 종류와 상관없나</td><td>무늬·색조는 LP &lt; FT, 전체 줄무늬는 LP .744 &gt; FT .572</td><td>06 4절</td></tr>
+<tr><td>12/8 저녁</td><td>A 몫 설명 방법 20가지 (무늬 단서)</td><td>IG 말고 다른 방법은</td><td>IG·RISE·LIME·SHAP는 따라감, Gradient·SmoothGrad·Guided Backprop은 무작위 수준</td><td>06 5절</td></tr>
+<tr><td>12/8 23:31 ~ 12/9 01:59</td><td>A 추가 몫 fixcues: DFR, Group DRO, JTT</td><td>고치는 방법이 다른 단서에도 듣나</td><td>DFR n400은 세 단서 모두, LP·FT 모두에서 follow .00~.02. Group DRO는 절반 정도로 줄임(FT 무늬 .351 → .193). JTT는 오히려 더 따라감</td><td>06 6절</td></tr>
+</table>
+
+<h2>숫자 원본 위치 (저장소 기준)</h2>
+<table>
+<tr><td>본 실험 27개</td><td>results/per_model.csv, results/summary.json, runs/final/*/</td></tr>
+<tr><td>12/6 분석</td><td>results/feat_decomp.json, results/ig_paired_summary.json</td></tr>
+<tr><td>12/8 새벽</td><td>results/intervene.json, results/freeze_depth.json, runs/depth/</td></tr>
+<tr><td>A 몫 + fixcues</td><td>a_share/results/runs.csv, groups.csv, attrib.csv, a_share/runs/*/</td></tr>
+</table>
+</body></html>

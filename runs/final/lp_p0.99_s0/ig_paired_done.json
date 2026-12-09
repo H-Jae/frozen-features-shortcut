@@ -1,0 +1,14 @@
+{
+ "steps": 64,
+ "hi_steps": 256,
+ "blur_sigma": 16,
+ "n_main": 1000,
+ "sec": {
+  "main": 338.4,
+  "colors": 59.5,
+  "hi": 33.1
+ },
+ "blur_baseline": "blur of the image before pasting the patch",
+ "conv_precision": "fp32 tensors, TF32 tensor-core convolutions",
+ "finished": "2026-12-06 02:55:11"
+}
